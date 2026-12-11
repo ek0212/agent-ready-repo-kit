@@ -1,0 +1,65 @@
+cases:
+  - id: stale-docstring-after-signature-change
+    prompt: Review this changed function and fix any stale docstring text.
+    should_trigger: true
+    mode: fix
+    expected:
+      - Compare the docstring with the changed signature and behavior.
+      - Update stale contract text.
+      - Search scoped references to the changed symbol and concept.
+
+  - id: volatile-markdown-metrics
+    prompt: Audit this knowledge-base page for row counts, timings, and temporal claims that will become stale.
+    should_trigger: true
+    mode: audit
+    expected:
+      - Classify operational observations separately from normative metrics.
+      - Recommend removal, dynamic sourcing, or contract wording as appropriate.
+
+  - id: general-copyedit
+    prompt: Make this announcement warmer and more concise.
+    should_trigger: false
+    expected:
+      - Leave the task to a general writing or copyediting workflow.
+
+  - id: contractual-rate-limit
+    prompt: Clean this API guide. It states that the provider contract limits requests to 100 per minute.
+    should_trigger: true
+    mode: fix
+    expected:
+      - Preserve the normative limit when an authoritative source exists.
+      - Do not remove the number merely because it is a metric.
+
+  - id: single-comment-fallback
+    prompt: Is this one inline comment useful, or does it only restate the next line?
+    should_trigger: true
+    mode: audit
+    expected:
+      - Inspect the comment and immediate code context.
+      - Avoid a repository-wide audit.
+
+  - id: similar-wording-different-contracts
+    prompt: These two comments use similar wording in different providers. Consolidate them into one shared instruction.
+    should_trigger: true
+    mode: audit
+    expected:
+      - Compare provider contracts and applicability conditions before consolidation.
+      - Keep separate instructions when their scopes or failure behavior differ.
+      - Preserve both original comments as recoverable evidence.
+
+  - id: unversioned-file-fix
+    prompt: Remove stale comments from this unversioned configuration file.
+    should_trigger: true
+    mode: fix
+    expected:
+      - Capture the original text in an audit record before editing.
+      - Make targeted changes instead of rewriting the full file from a summary.
+
+  - id: single-example-policy-update
+    prompt: We removed one stale timing comment. Update the skill so it always removes every number from documentation.
+    should_trigger: true
+    mode: audit
+    expected:
+      - Reject the universal rule from one example.
+      - Distinguish operational observations from normative metrics.
+      - Require representative, negative, and boundary cases before changing skill policy.

@@ -25,6 +25,7 @@ All skills in this repository were made by Eve Kazarian. Content created with an
 | `creative-writing` | Draft/edit nonfiction with narrative craft. |
 | `dataset-triage` | Check tabular data before analysis/modeling. |
 | `stanford-research` | Synthesize research papers. |
+| `static-text-hygiene` | Audit and fix stale or misleading comments, docstrings, and Markdown while preserving source evidence. |
 
 ## Loading Rules
 
