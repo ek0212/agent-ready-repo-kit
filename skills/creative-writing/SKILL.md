@@ -1,6 +1,6 @@
 ---
 name: creative-writing
-description: Draft, structure, or edit narrative nonfiction with strong questions, scenes, characters, reveals, and endings. Use when user asks for a blog post, article, profile, essay, narrative report, story-driven rewrite, title options, or stronger nonfiction storytelling.
+description: Drafts, structures, or edits narrative nonfiction with strong questions, scenes, characters, reveals, and endings. Use when the user asks for a blog post, article, profile, essay, narrative report, story-driven rewrite, title options, or stronger nonfiction storytelling. Do not use for fiction, straight technical documentation, or voice cleanup that does not require narrative work.
 license: MIT
 ---
 

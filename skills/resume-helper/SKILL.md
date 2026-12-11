@@ -1,11 +1,26 @@
 ---
 name: resume-helper
-description: Audit, tailor, rewrite, and validate resumes against a target role using verifiable evidence, cross-version consistency, ATS-readable structure, quantified impact, and inspectable proof. Use for resume reviews, job-description matching, application sets, bullet rewrites, and PDF resume validation; do not trigger for standalone cover letters or interview coaching.
+description: Audits, tailors, rewrites, and validates resumes against a target role using verifiable evidence, cross-version consistency, ATS-readable structure, quantified impact, and inspectable proof. Use when the user requests a resume review, job-description match, application set, bullet rewrite, or PDF resume validation. Do not use for standalone cover letters or interview coaching.
 ---
 
 # Resume Helper
 
 Build a resume that parses cleanly and remains credible under recruiter and interview scrutiny. Tailor emphasis to the role without changing facts.
+
+## Scope
+
+Use for full resumes, targeted variants, individual bullets or sections, application sets, and exported resume artifacts. Keep every claim traceable to candidate-provided or inspectable evidence.
+
+Do not use for standalone cover letters, interview coaching, portfolio redesign, or invented career narratives.
+
+## Inputs
+
+- Resume, source notes, or fact bank.
+- Target role and job description when role fit is in scope.
+- Candidate-approved evidence, metrics, dates, links, and confidentiality constraints.
+- Required output format, template, length, and application context.
+
+If the job description or evidence is missing, state which conclusions cannot be supported and continue only with the safe audit path.
 
 ## Choose the Mode
 
@@ -107,7 +122,7 @@ Show the problem, why AI was appropriate, what the candidate built or changed, h
 
 Do not use a course exercise to satisfy production, enterprise, cloud, retrieval, or vector-database requirements. A public repository proves only what its code and history show.
 
-### 8. Validate the artifact
+## Verify
 
 For every final resume, verify:
 
@@ -127,6 +142,14 @@ Validate links at three layers:
 3. the destination resolves, while known anti-bot responses are reported accurately.
 
 Use direct project, publication, credential, and press URLs when exact proof exists. Click-test every exported link. Email clients do not interpret Markdown link syntax, so use rich-text anchors or plain URLs for email copy.
+
+## Applicability and Fallbacks
+
+Use the full workflow for a complete resume, a target-role rewrite, or multiple application variants.
+
+For one bullet or section, apply the evidence rules, fact-bank check, metric audit, rewrite guidance, and artifact checks only to that scope.
+
+Without a job description, audit credibility, readability, chronology, ATS extraction, and evidence. Do not claim role fit. Without enough evidence, return precise questions or placeholders instead of strengthening the claim.
 
 ## Output Contract
 

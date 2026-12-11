@@ -1,6 +1,6 @@
 ---
 name: figma-to-ui
-description: Implement an exact Figma frame, screen, or component in an existing frontend repository and refine it through browser comparison. Use when user provides a Figma selection link, says "turn this Figma into code", "implement this Figma design", "match this Figma frame", or asks to reproduce Figma UI in React, Next.js, Vue, Svelte, or HTML/CSS.
+description: Implements an exact Figma frame, screen, or component in an existing frontend repository and refines it through browser comparison. Use when the user provides a Figma selection link, says "turn this Figma into code", "implement this Figma design", or asks to reproduce Figma UI in React, Next.js, Vue, Svelte, or HTML/CSS. Do not use for open-ended visual design without an exact Figma source.
 license: MIT
 ---
 

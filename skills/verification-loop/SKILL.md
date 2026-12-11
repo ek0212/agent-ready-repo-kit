@@ -1,6 +1,6 @@
 ---
 name: verification-loop
-description: Build repeatable verification loops from recurring manual checks. Use when user says "make this a verification loop", "turn this check into a skill", "add verification to a skill", "chain skills", "wrap this workflow with verify", or asks for reusable pre-commit, post-change, or PR checks.
+description: Builds repeatable verification loops from recurring manual checks. Use when the user says "make this a verification loop", "turn this check into a skill", "add verification to a skill", "chain skills", "wrap this workflow with verify", or asks for reusable pre-commit, post-change, or PR checks. Do not use for one-off checks, generic QA, or implementing the underlying product change.
 license: MIT
 ---
 

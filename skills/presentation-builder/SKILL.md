@@ -1,6 +1,6 @@
 ---
 name: presentation-builder
-description: Build spoken presentations as PowerPoint decks through gated steps. Writes a spoken-voice script in a Hook, Core Arguments, Supporting Data/Story, Call to Action flow, focused on the audience's benefit, as bullet speaker notes with bolded key terms, using the CLEAR framework, about one minute per slide, drafts a markdown file of headings, candidate visuals, and notes for the user to prune, then renders the final deck strictly in the user's template. Use when user says "make a presentation", "build a slide deck", "turn my talk into slides", "write speaker notes", "PowerPoint for my talk", or "apply my template to this deck".
+description: Builds spoken PowerPoint presentations through gated script, visual, template, rendering, and verification steps. Use when the user says "make a presentation", "build a slide deck", "turn my talk into slides", "write speaker notes", "PowerPoint for my talk", or "apply my template to this deck". Do not use for read-ahead documents, spreadsheet analysis, or isolated slide formatting.
 license: MIT
 ---
 

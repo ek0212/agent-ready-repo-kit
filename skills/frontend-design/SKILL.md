@@ -1,6 +1,6 @@
 ---
 name: frontend-design
-description: Create distinctive production frontend UI with clear visual direction, emotional intent, responsive behavior, and accessible interaction states. Use when user says "build a landing page", "design a dashboard", "create a component", "make a web app", "build me a UI", "make this feel premium", or asks for polished web design without exact Figma source.
+description: Creates distinctive production frontend UI with clear visual direction, responsive behavior, and accessible interaction states. Use when the user says "build a landing page", "design a dashboard", "create a component", "make a web app", "build me a UI", or asks for polished web design without exact Figma source. Do not use for exact Figma reproduction, backend-only work, or tiny visual fixes with no design judgment.
 license: MIT
 ---
 

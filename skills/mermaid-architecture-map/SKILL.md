@@ -1,6 +1,6 @@
 ---
 name: mermaid-architecture-map
-description: Create concise Mermaid diagrams for architecture, data flow, request sequence, lifecycle state, dependencies, or trust boundaries in Markdown. Use when prose hides flow or ownership, user asks for Mermaid, repository needs GitHub-rendered diagram, or system boundary must be explicit.
+description: Creates concise Mermaid diagrams for architecture, data flow, request sequence, lifecycle state, dependencies, or trust boundaries in Markdown. Use when prose hides flow or ownership, the user asks for Mermaid, a repository needs a GitHub-rendered diagram, or a system boundary must be explicit. Do not use for editable spatial exploration, icon-rich sketches, or layouts better suited to Excalidraw.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: newsletter-growth
-description: Plan, audit, design, or improve newsletters for audience growth, engagement, retention, and monetization. Use when user asks to start or grow a newsletter, create a dashboard or metric digest, improve issue format, subject lines, calls to action, cadence, segmentation, referrals, reader feedback, distribution, or newsletter business model.
+description: Plans, audits, designs, or improves newsletters for audience growth, engagement, retention, and monetization. Use when the user asks to start or grow a newsletter, create a metric digest, improve issue format, subject lines, calls to action, cadence, segmentation, referrals, distribution, or a newsletter business model. Do not use for one-to-one outreach, a single copyedit with no newsletter strategy, or general content writing.
 license: MIT
 ---
 

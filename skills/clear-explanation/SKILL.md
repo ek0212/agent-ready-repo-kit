@@ -1,6 +1,6 @@
 ---
 name: clear-explanation
-description: "Explain complex ideas clearly for a specific audience using the CLEAR filter: Calibrate, Link, Envision, Abstract, Repeat. Use when user asks to \"explain this clearly\", \"simplify this\", \"translate this for non-technical stakeholders\", \"make this easier to understand\", \"explain this to a beginner\", or rewrite dense jargon into plain language."
+description: "Explains complex ideas for a specific audience using the CLEAR filter: Calibrate, Link, Envision, Abstract, Repeat. Use when the user asks to \"explain this clearly\", \"simplify this\", \"translate this for non-technical stakeholders\", or rewrite dense jargon into plain language. Do not use for narrative writing, research synthesis, or generic copyediting."
 license: MIT
 ---
 
@@ -88,6 +88,12 @@ In short: [one-sentence takeaway].
 ```
 
 For longer explanations, end with what user should remember or do next.
+
+## Fallbacks
+
+- For one short definition, use Calibrate, Abstract, and Repeat only.
+- If audience is missing and the stakes are low, state a narrow assumption. Ask when audience expertise changes the safe or correct explanation.
+- If source material is missing, provide a labeled explanation framework or request the source. Do not invent domain facts.
 
 ## Output Shape
 

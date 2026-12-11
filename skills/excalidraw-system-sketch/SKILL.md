@@ -1,6 +1,6 @@
 ---
 name: excalidraw-system-sketch
-description: Plan, research, build, and render-check Excalidraw architecture sketches with deployed-resource discovery, trust boundaries, flows, regions, stable identifiers, and official product icons. Use when the user asks for an Excalidraw diagram or .excalidraw file, deployed integration map, rough system sketch, spatial grouping, swimlanes, icons, or visual exploration.
+description: Plans, researches, builds, and render-checks Excalidraw architecture sketches with deployed-resource discovery, trust boundaries, flows, regions, stable identifiers, and official product icons. Use when the user asks for an Excalidraw diagram, deployed integration map, rough system sketch, spatial grouping, swimlanes, icons, or visual exploration. Do not use when a concise Markdown-rendered Mermaid diagram is sufficient.
 license: MIT
 ---
 

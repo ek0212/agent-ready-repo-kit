@@ -1,6 +1,6 @@
 ---
 name: cinemagraph-loop
-description: Animate soft elements in a still illustration, such as clouds, mist, smoke, or steam, into a seamless looping video while figures, line art, and other details stay still. Use when the user says "make the clouds move", "animate this image", "make it a looping video", "living wallpaper", or "cinemagraph", or gives a still image and asks for drifting background motion.
+description: Animates soft elements in a still illustration, such as clouds, mist, smoke, or steam, into a seamless looping video while figures and line art stay still. Use when the user says "make the clouds move", "animate this image", "make it a looping video", "living wallpaper", or "cinemagraph". Do not use for character animation, text-to-video generation, or editing an existing video.
 license: MIT
 ---
 

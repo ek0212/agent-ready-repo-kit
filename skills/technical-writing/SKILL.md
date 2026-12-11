@@ -1,6 +1,6 @@
 ---
 name: technical-writing
-description: Draft, revise, structure, and verify reader-centered technical documents that help people act, decide, understand a process, or use a system. Use when user asks for technical writing, documentation, instructions, SOPs, runbooks, manuals, technical descriptions or definitions, incident or progress reports, project proposals, recommendation reports, executive summaries, plain-language summaries, or technical workplace correspondence.
+description: Drafts, revises, structures, and verifies reader-centered technical documents that help people act, decide, understand a process, or use a system. Use when the user asks for documentation, instructions, SOPs, runbooks, manuals, technical descriptions, reports, proposals, executive summaries, or technical workplace correspondence. Do not use for explanation-only requests, narrative nonfiction, or generic copyediting.
 license: CC-BY-NC-SA-4.0
 ---
 
@@ -101,7 +101,7 @@ For persuasive documents, connect each claim to a reason and credible evidence. 
 - Keep related elements together and preserve enough white space for scanning.
 - Never rely on color alone to convey meaning.
 
-### Step 7: Verify Through The Reader's Task
+## Verify
 
 Run the checks that fit the document:
 
@@ -121,7 +121,7 @@ For instructions, simulate the procedure or have a representative user test it w
 
 Use the full workflow for new, multi-section, high-stakes, safety-relevant, or evidence-heavy documents.
 
-For a short low-risk edit, preserve the existing structure and run Steps 1, 4, and 7 only.
+For a short low-risk edit, preserve the existing structure, run Steps 1 and 4, then apply Verify.
 
 If evidence or requirements are incomplete, produce a labeled outline, questions, or placeholders. Do not turn assumptions into facts.
 

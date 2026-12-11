@@ -1,6 +1,6 @@
 ---
 name: outreach-email
-description: Draft, shorten, personalize, or sequence concise one-to-one outreach emails for prospects, colleagues, and clients. Use when user says "write a cold email", "draft an outreach email", "make this email shorter", "write a follow-up sequence", "book a meeting by email", or asks for a short email that earns a reply, requests review, shares an update, or opens a sales conversation.
+description: Drafts, shortens, personalizes, or sequences concise one-to-one outreach emails for prospects, colleagues, and clients. Use when the user says "write a cold email", "draft an outreach email", "make this email shorter", "write a follow-up sequence", or asks for a short email that requests review, shares an update, or opens a sales conversation. Do not use for newsletters, transactional or support email, or long-form announcements.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: dataset-triage
-description: Run read-only first-pass checks on tabular data before analysis, joins, reports, or modeling. Use when user asks "what is in this dataset", "is this data clean", "what should I check first", or provides an unfamiliar CSV, TSV, Excel sheet, SQL/KQL result, or pandas DataFrame.
+description: Runs read-only first-pass checks on tabular data before analysis, joins, reports, or modeling. Use when the user asks "what is in this dataset", "is this data clean", "what should I check first", or provides an unfamiliar CSV, TSV, Excel sheet, SQL/KQL result, or pandas DataFrame. Do not use for unstructured documents, image or audio data, or downstream modeling.
 license: MIT
 ---
 

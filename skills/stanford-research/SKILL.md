@@ -1,6 +1,6 @@
 ---
 name: stanford-research
-description: Analyze academic papers as rigorous literature synthesis across claims, contradictions, citation chains, gaps, methods, assumptions, knowledge maps, and practical meaning. Use when user says "stanford research", requests literature synthesis, paper intake, contradiction finder, gap scan, methodology audit, assumption audit, knowledge map, or plain-language "so what" summary.
+description: Analyzes academic papers as rigorous literature synthesis across claims, contradictions, citation chains, gaps, methods, assumptions, knowledge maps, and practical meaning. Use when the user says "stanford research" or requests literature synthesis, paper intake, contradiction finding, gap scanning, methodology auditing, assumption auditing, a knowledge map, or a plain-language "so what" summary. Do not use for narrative essays, general web research, or single-paper copyediting.
 license: MIT
 ---
 

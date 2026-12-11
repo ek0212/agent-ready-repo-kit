@@ -1,6 +1,6 @@
 ---
 name: no-ai-slop
-description: Edit existing drafts into sharper human writing while preserving writer voice, or detect AI-slop patterns without rewriting. Use when user asks to make writing clearer, more direct, more opinionated, less AI-sounding, more human, or asks whether a draft reads like AI.
+description: Edits existing drafts into sharper human writing while preserving writer voice, or detects AI-slop patterns without rewriting. Use when the user asks to make writing clearer, more direct, less AI-sounding, more human, or asks whether a draft reads like AI. Do not use for first drafts, factual verification, or narrative restructuring.
 license: MIT
 ---
 
@@ -45,6 +45,12 @@ Return pattern findings. For each: pattern name, short quote, and fix direction.
 6. Leave strong human lines alone even if imperfect.
 7. Run quality checks. Revise once more if checks fail.
 8. Output full edited draft plus **What changed**.
+
+## Fallbacks
+
+- For one sentence or paragraph, make the smallest safe edit and skip a broad pattern inventory.
+- If no draft is supplied, request it instead of creating a first draft under this skill.
+- If a disputed sentence depends on factual accuracy, flag it for verification. Do not resolve an evidence problem as a style edit.
 
 ## Editing Rules
 

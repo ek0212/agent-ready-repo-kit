@@ -1,6 +1,6 @@
 ---
 name: skill-authoring
-description: Create, revise, split, route, validate, or evaluate agent skills using Agent Skills format. Use when user says "create a skill", "build a skill", "write a SKILL.md", "split this skill", "convert this to a skill", "test this skill", "benchmark a skill", or asks whether guidance belongs in AGENTS.md vs a skill.
+description: Creates, revises, splits, routes, validates, or evaluates agent skills using Agent Skills format. Use when the user says "create a skill", "build a skill", "write a SKILL.md", "split this skill", "convert this to a skill", "test this skill", "benchmark a skill", or asks whether guidance belongs in AGENTS.md instead. Do not use for one-off instructions, declarative facts, or ordinary repository documentation.
 license: MIT
 ---
 
