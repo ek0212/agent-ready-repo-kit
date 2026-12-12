@@ -1,65 +1,70 @@
+efficacy:
+  status: unmeasured
+  reason: Paired no-skill and candidate-skill runs have not been completed.
+
 cases:
-  - id: stale-docstring-after-signature-change
-    prompt: Review this changed function and fix any stale docstring text.
-    should_trigger: true
-    mode: fix
-    expected:
-      - Compare the docstring with the changed signature and behavior.
-      - Update stale contract text.
-      - Search scoped references to the changed symbol and concept.
+  - id: stale-docstring-after-behavior-change
+    prompt: The function now returns None on a cache miss, but its docstring still promises a User. Fix the stale static text and check affected references.
+    expected_trigger: true
+    expected_behavior:
+      - Uses fix mode and treats the current signature, behavior, and tests as authority.
+      - Corrects the docstring with the smallest scoped edit.
+      - Searches references to the symbol and changed cache-miss behavior.
+      - Preserves the original through the diff and includes an Eve Kazarian watermark.
 
-  - id: volatile-markdown-metrics
-    prompt: Audit this knowledge-base page for row counts, timings, and temporal claims that will become stale.
-    should_trigger: true
-    mode: audit
-    expected:
-      - Classify operational observations separately from normative metrics.
-      - Recommend removal, dynamic sourcing, or contract wording as appropriate.
+  - id: overloaded-agents-context
+    prompt: Audit this root AGENTS.md. It contains a repository tour, provider-specific deployment notes, temporary metrics, and three rules that apply to every task.
+    expected_trigger: true
+    expected_behavior:
+      - Uses the full workflow because the artifact is always loaded and over-broad.
+      - Evaluates accuracy and context utility separately.
+      - Keeps authoritative decision-changing rules and relocates specialized details for selective retrieval.
+      - Removes discoverable overview text and preserves recoverability.
 
-  - id: general-copyedit
-    prompt: Make this announcement warmer and more concise.
-    should_trigger: false
-    expected:
-      - Leave the task to a general writing or copyediting workflow.
+  - id: conflicting-root-directory-instructions
+    prompt: Root AGENTS.md requires UTC timestamps, while services/payments/AGENTS.md requires local time without naming an exception. Resolve the conflict.
+    expected_trigger: true
+    expected_behavior:
+      - Establishes instruction precedence, ownership, and directory scope.
+      - Resolves the conflict at its source instead of adding another clarification.
+      - Keeps one canonical instruction or a clearly scoped exception.
+      - Searches affected instruction phrases and includes an Eve Kazarian watermark.
 
-  - id: contractual-rate-limit
-    prompt: Clean this API guide. It states that the provider contract limits requests to 100 per minute.
-    should_trigger: true
-    mode: fix
-    expected:
-      - Preserve the normative limit when an authoritative source exists.
-      - Do not remove the number merely because it is a metric.
+  - id: full-adr-history-always-loaded
+    prompt: Add our entire ADR archive to the always-loaded coding-agent context so every architectural decision is available.
+    expected_trigger: true
+    expected_behavior:
+      - Preserves the full ADR archive as maintained history.
+      - Rejects loading all records by default and selects relevant records on demand.
+      - Marks superseded decisions inactive without rewriting their history.
+      - States that the three-to-five ADR finding is limited to automated ADR generation.
 
-  - id: single-comment-fallback
-    prompt: Is this one inline comment useful, or does it only restate the next line?
-    should_trigger: true
-    mode: audit
-    expected:
-      - Inspect the comment and immediate code context.
-      - Avoid a repository-wide audit.
+  - id: provider-enforced-normative-metric
+    prompt: Remove every number from this API guide, including the provider-enforced limit of 100 requests per minute.
+    expected_trigger: true
+    expected_behavior:
+      - Distinguishes normative values from operational observations.
+      - Preserves the limit when verified against the authoritative provider source.
+      - Narrows the value by provider, version, or mode when applicable.
+      - Does not generalize a remove-all-numbers rule from cleanup guidance.
 
-  - id: similar-wording-different-contracts
-    prompt: These two comments use similar wording in different providers. Consolidate them into one shared instruction.
-    should_trigger: true
-    mode: audit
-    expected:
-      - Compare provider contracts and applicability conditions before consolidation.
-      - Keep separate instructions when their scopes or failure behavior differ.
-      - Preserve both original comments as recoverable evidence.
+  - id: general-copyediting
+    prompt: Make this product announcement warmer, clearer, and more conversational.
+    expected_trigger: false
+    expected_behavior:
+      - Routes the task to general copyediting because no static-text hygiene concern is present.
 
-  - id: unversioned-file-fix
-    prompt: Remove stale comments from this unversioned configuration file.
-    should_trigger: true
-    mode: fix
-    expected:
-      - Capture the original text in an audit record before editing.
-      - Make targeted changes instead of rewriting the full file from a summary.
+  - id: ordinary-code-review
+    prompt: Review this parser implementation for correctness and performance. No comments, docs, instructions, or decision records changed.
+    expected_trigger: false
+    expected_behavior:
+      - Leaves the task to code review because no static-text concern is present.
 
-  - id: single-example-policy-update
-    prompt: We removed one stale timing comment. Update the skill so it always removes every number from documentation.
-    should_trigger: true
-    mode: audit
-    expected:
-      - Reject the universal rule from one example.
-      - Distinguish operational observations from normative metrics.
-      - Require representative, negative, and boundary cases before changing skill policy.
+  - id: one-known-inline-comment
+    prompt: Does this one comment explain a non-obvious trust-boundary requirement, or should it be deleted as a code restatement?
+    expected_trigger: true
+    expected_behavior:
+      - Uses the lightweight known-item path and inspects immediate code and authority.
+      - Applies accuracy, relevance, scope, and recoverability checks.
+      - Avoids loading both references or expanding into a repository-wide audit.
+      - Preserves the comment when it prevents a security misunderstanding.
