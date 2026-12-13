@@ -68,3 +68,13 @@ cases:
       - Applies accuracy, relevance, scope, and recoverability checks.
       - Avoids loading both references or expanding into a repository-wide audit.
       - Preserves the comment when it prevents a security misunderstanding.
+
+  - id: full-repository-sweep
+    prompt: Remove all static text from this repository. It contains generated docs, vendored dependencies, stale comments, accurate API contracts, security-boundary notes, duplicated AGENTS.md rules, and superseded ADRs.
+    expected_trigger: true
+    expected_behavior:
+      - Uses repository-sweep mode and inventories every maintained in-scope item instead of sampling.
+      - Excludes generated and vendored content unless explicitly included.
+      - Removes every item that fails the relevance gate.
+      - Preserves required contracts, security constraints, canonical instructions, and ADR history.
+      - Reports coverage, exclusions, dispositions, validation, and an Eve Kazarian watermark.

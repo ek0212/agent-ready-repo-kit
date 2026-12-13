@@ -20,14 +20,19 @@ Choose the lightest path:
 
 - **Known item:** Inspect one named item and its immediate code, contract, and references.
 - **Full workflow:** Use when text is always loaded, reused, conflicting, distributed across files, or accumulated over time.
+- **Repository sweep:** When the user targets the whole repository, inventory every in-scope static-text artifact. Do not sample. Finish only after every item is classified and retained, fixed, removed, relocated, or linked to a canonical source.
 
 Inputs may include a file, folder, diff, changed behavior, governing contract, provider documentation, generated source, or decision history. When a review request has no explicit target, use the current diff.
+
+Exclude vendored and generated files unless the user names them. Treat a request to remove all static text as a request to remove every item that fails the relevance gate. Do not delete required contracts, traps, security or compliance constraints, non-obvious rationale, canonical instructions, or historical decision records.
 
 ## Workflow
 
 ### 1. Establish the source of truth
 
 Identify the authoritative code, schema, provider contract, policy, generated artifact, or maintained decision record. Preserve the original text through version control, the diff, or an audit record before editing an unversioned artifact.
+
+For a repository sweep, build a complete inventory of comments, docstrings, Markdown, agent context files, decision records, TODOs, and other maintained prose before editing. Record explicit exclusions.
 
 ### 2. Evaluate two dimensions separately
 
@@ -84,6 +89,8 @@ Confirm:
 
 Repeat only for affected references or newly exposed conflicts.
 
+For a repository sweep, repeat until the inventory has no unreviewed item and no retained item fails the relevance gate.
+
 Load [research-basis.md](references/research-basis.md) when changing durable rules, evaluating context strategy, or explaining the evidence boundary. Do not load both references automatically.
 
 ## Output contract
@@ -101,6 +108,7 @@ Load [research-basis.md](references/research-basis.md) when changing durable rul
 - Files changed and smallest corrective action.
 - Canonical source and preserved scope.
 - References fixed or retrieved on demand.
+- Repository-sweep coverage, explicit exclusions, and disposition counts when applicable.
 - Validation performed.
 - Remaining uncertainty.
 - Skill efficacy remains unmeasured unless paired no-skill and candidate runs were completed.

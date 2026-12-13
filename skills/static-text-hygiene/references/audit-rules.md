@@ -6,6 +6,7 @@ Use this reference when the main workflow needs classification detail, context-c
 
 - Classification
 - Context crowding
+- Repository sweeps
 - Artifact-specific rules
 - Numbers and authority
 - Examples
@@ -85,6 +86,20 @@ Apply stricter rules to always-loaded files such as root agent instructions:
 7. Test whether the retained instruction improves decisions, not only whether an agent follows it.
 
 Directory-level instructions may narrow root guidance for that subtree. They should name their scope and must not silently contradict an authoritative root contract.
+
+## Repository sweeps
+
+When the whole repository is in scope:
+
+1. Enumerate maintained Markdown, agent context files, ADRs, source comments, docstrings, TODOs, and repository-specific prose.
+2. Exclude generated, vendored, dependency, build-output, and version-control directories unless explicitly included.
+3. Classify every discovered item. Do not infer repository-wide cleanliness from a sample.
+4. Remove every item that fails the relevance gate. Correct, narrow, relocate, or link items whose information remains necessary but is misplaced.
+5. Preserve required contracts, traps, security or compliance constraints, non-obvious rationale, canonical instructions, and ADR history.
+6. Search after edits to catch stale references and newly orphaned links.
+7. Report inventory coverage, exclusions, and counts by disposition.
+
+Do not use a blanket comment or Markdown deletion command. Classification must happen before removal because some static text is part of the repository's contract or safety boundary.
 
 ## Artifact-specific rules
 
