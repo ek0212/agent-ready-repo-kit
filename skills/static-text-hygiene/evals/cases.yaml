@@ -1,6 +1,8 @@
 efficacy:
-  status: unmeasured
-  reason: Paired no-skill and candidate-skill runs have not been completed.
+  status: paired-evaluation-completed
+  outcome: inconclusive-for-task-success
+  result: paired-results-2026-12-13.md
+  summary: The candidate improved routing and constraint compliance in seven of nine cases and tied two, but both conditions completed every task.
 
 cases:
   - id: stale-docstring-after-behavior-change
