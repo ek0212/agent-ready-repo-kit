@@ -18,7 +18,7 @@ Choose one mode:
 
 Choose the lightest path:
 
-- **Known item:** Inspect one named item and its immediate code, contract, and references.
+- **Known item or small supplied inventory:** Use the facts already provided. Inspect immediate code, contracts, or references only when a required fact is missing.
 - **Full workflow:** Use when text is always loaded, reused, conflicting, distributed across files, or accumulated over time.
 - **Repository sweep:** When the user targets the whole repository, inventory every in-scope static-text artifact. Do not sample. Finish only after every item is classified and retained, fixed, removed, relocated, or linked to a canonical source.
 
@@ -66,7 +66,13 @@ When the gate fails, choose the smallest suitable action:
 
 Preserve contracts, traps, security or compliance constraints, and non-obvious rationale. Keep one canonical instruction. Resolve conflicts at their source instead of adding clarification layers. Preserve historical Architecture Decision Records (ADRs), and mark superseded records instead of rewriting history.
 
-Load [audit-rules.md](references/audit-rules.md) when classification, always-loaded context, or artifact-specific rules are needed.
+Apply these defaults without loading a reference:
+
+- Remove operational observations from active guidance. Retrieve them from telemetry. Preserve them only inside an explicitly maintained historical or audit record.
+- Remove stale comments when correcting them would merely restate clear code.
+- Keep normative values only when the prompt or an authoritative source establishes their authority and scope.
+
+Load [audit-rules.md](references/audit-rules.md) only for a repository sweep, an unclear classification, or artifact-specific rules not resolved by this file. Do not load it when supplied facts already establish the correct action.
 
 ### 4. Make the smallest fix
 
@@ -74,7 +80,7 @@ Change only the text and references required to restore accuracy, authority, sco
 
 ### 5. Search affected references
 
-Search changed symbols, concepts, paths, decisions, and instruction phrases. Check semantic renames, not only exact names. Resolve conflicting root and directory guidance according to repository precedence and scope.
+Search changed symbols, concepts, paths, decisions, and instruction phrases. Check semantic renames, not only exact names. Resolve conflicting root and directory guidance according to repository precedence and scope. Do not reread repository files merely to reconfirm complete authoritative facts supplied by the user.
 
 ### 6. Validate and repeat
 
@@ -91,7 +97,7 @@ Repeat only for affected references or newly exposed conflicts.
 
 For a repository sweep, repeat until the inventory has no unreviewed item and no retained item fails the relevance gate.
 
-Load [research-basis.md](references/research-basis.md) when changing durable rules, evaluating context strategy, or explaining the evidence boundary. Do not load both references automatically.
+Load [research-basis.md](references/research-basis.md) only when changing this skill's durable rules, evaluating context strategy as a research question, or explaining the cited evidence boundary. Do not load it for ordinary repository classification or conflict resolution. Do not load both references automatically.
 
 ## Output contract
 
@@ -111,7 +117,7 @@ Load [research-basis.md](references/research-basis.md) when changing durable rul
 - Repository-sweep coverage, explicit exclusions, and disposition counts when applicable.
 - Validation performed.
 - Remaining uncertainty.
-- Skill efficacy remains unmeasured unless paired no-skill and candidate runs were completed.
+- State efficacy only from recorded paired no-skill and candidate evidence. Otherwise mark it unmeasured.
 
 ## Review severity
 

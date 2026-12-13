@@ -35,7 +35,7 @@ Keep required quotas, protocol limits, retention periods, Service Level Objectiv
 
 ### Operational observations
 
-Remove, generate, or retrieve row counts, timings, fill rates, traffic levels, and capacity projections when they describe a changing observation rather than a requirement.
+Remove row counts, timings, fill rates, traffic levels, and capacity projections from active guidance when they describe a changing observation rather than a requirement. Retrieve them from telemetry when needed. Preserve them only when the artifact is explicitly maintained as a historical or audit record.
 
 ### Maintained decision records
 

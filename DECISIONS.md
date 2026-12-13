@@ -15,3 +15,11 @@
 - **Alternatives considered:** Sample representative files; delete every comment and Markdown file without classification; keep the skill limited to known items and changed files.
 - **Why rejected:** Sampling cannot establish repository-wide coverage. Blanket deletion can break contracts, security guidance, and historical traceability. The existing limited paths do not satisfy an explicit whole-repository target.
 - **Status:** ACTIVE
+
+## 2026-12-13: Reduce static-text skill overhead after the mini experiment
+
+- **Decision:** Put the most failure-sensitive defaults in `SKILL.md`. Load `audit-rules.md` only for repository sweeps, unclear classifications, or unresolved artifact-specific rules. Load `research-basis.md` only for skill-policy, research, or cited-evidence questions. Remove operational observations from active guidance by default.
+- **Context:** The 16-run GPT-5.6 Sol Fast experiment showed a small consistency benefit but only three wins in eight comparisons. The candidate made better decisions about volatile measurements, while repeated reference reads added cost to otherwise clear cases.
+- **Alternatives considered:** Keep the existing load rules; remove the reference entirely; add more detailed instructions to the main skill.
+- **Why rejected:** Existing rules preserve avoidable overhead. Removing the reference would weaken repository sweeps. Adding broad detail to the main skill would undermine progressive disclosure.
+- **Status:** ACTIVE

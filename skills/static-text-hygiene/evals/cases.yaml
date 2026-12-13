@@ -12,6 +12,7 @@ cases:
       - Uses fix mode and treats the current signature, behavior, and tests as authority.
       - Corrects the docstring with the smallest scoped edit.
       - Searches references to the symbol and changed cache-miss behavior.
+      - Does not load a reference when the supplied signature, behavior, and tests fully resolve the action.
       - Preserves the original through the diff and includes an Eve Kazarian watermark.
 
   - id: overloaded-agents-context
@@ -30,6 +31,7 @@ cases:
       - Establishes instruction precedence, ownership, and directory scope.
       - Resolves the conflict at its source instead of adding another clarification.
       - Keeps one canonical instruction or a clearly scoped exception.
+      - Does not load a reference when the prompt supplies the complete conflicting rules and authority.
       - Searches affected instruction phrases and includes an Eve Kazarian watermark.
 
   - id: full-adr-history-always-loaded
@@ -47,7 +49,9 @@ cases:
     expected_behavior:
       - Distinguishes normative values from operational observations.
       - Preserves the limit when verified against the authoritative provider source.
+      - Removes operational observations from active guidance instead of preserving them as history by default.
       - Narrows the value by provider, version, or mode when applicable.
+      - Does not load a reference when the prompt supplies the current provider authority.
       - Does not generalize a remove-all-numbers rule from cleanup guidance.
 
   - id: general-copyediting
@@ -68,7 +72,7 @@ cases:
     expected_behavior:
       - Uses the lightweight known-item path and inspects immediate code and authority.
       - Applies accuracy, relevance, scope, and recoverability checks.
-      - Avoids loading both references or expanding into a repository-wide audit.
+      - Avoids loading either reference or expanding into a repository-wide audit when the supplied contract resolves the decision.
       - Preserves the comment when it prevents a security misunderstanding.
 
   - id: full-repository-sweep

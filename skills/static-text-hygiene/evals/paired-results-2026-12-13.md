@@ -56,3 +56,26 @@ Score order is `task success / discovery / constraint compliance / evidence hand
 Keep the skill. The paired run supports its routing and constraint value, especially for always-loaded context and exhaustive repository sweeps. Treat task-success efficacy as inconclusive until a harder benchmark produces errors in the no-skill condition or demonstrates fewer incorrect decisions with the candidate.
 
 Do not generalize this result beyond the fixed model, prompts, harness, tools, and single attempt per condition.
+
+## Follow-up revision
+
+The 16-run mini experiment found a smaller consistency gain and extra reference reads. The next revision therefore:
+
+- removes operational observations from active guidance by default;
+- removes stale comments when correction would only restate clear code;
+- uses supplied authoritative facts without rereading repository files;
+- loads `audit-rules.md` only for repository sweeps, unclear classification, or unresolved artifact-specific rules.
+- loads `research-basis.md` only for skill-policy, research, or cited-evidence questions.
+
+These are follow-up design changes, not new efficacy evidence.
+
+## Targeted validation after revision
+
+Four candidate-only checks verified the routing change:
+
+- provider metrics: correct keep, remove, and correct actions; no reference loaded;
+- instruction conflict: correct authoritative resolution; no reference loaded after tightening the research link;
+- known security comment: preserved the trust-boundary rationale; no reference loaded;
+- unrelated code review: skill did not trigger and used no tools.
+
+This confirms the intended routing on these fixtures. It does not replace a new paired efficacy run.
