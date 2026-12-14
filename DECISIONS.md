@@ -1,12 +1,20 @@
 # Decisions
 
+## 2026-12-14: Make static-text hygiene one cleanup step
+
+- **Decision:** Use one self-contained `Clean up` operation. Remove audit and fix modes, selective reference loading, and separate rule files. Keep the essential authority, evidence-preservation, artifact, validation, and research safeguards directly in `SKILL.md`.
+- **Context:** Static-text hygiene should perform cleanup directly rather than orchestrate progressive disclosure. The user explicitly selected cleanup-only behavior.
+- **Alternatives considered:** Keep audit, fix, and selective modes; keep one workflow with optional dry run; retain separate audit and research references.
+- **Why rejected:** Multiple modes and reference-loading rules add ceremony to a bounded cleanup task. A single operation makes activation and completion easier to predict.
+- **Status:** ACTIVE
+
 ## 2026-12-12: Use progressive disclosure for static-text hygiene
 
 - **Decision:** Keep the `static-text-hygiene` workflow concise in `SKILL.md`. Put classification and artifact rules in `references/audit-rules.md`, and put evidence with explicit boundaries in `references/research-basis.md`. Load each reference only when its decision criteria apply.
 - **Context:** Static-text hygiene spans comments, docstrings, agent context files, Markdown, and Architecture Decision Records. Always loading all rules and research would duplicate guidance, crowd task context, and mix operational procedure with evidence.
 - **Alternatives considered:** Keep one monolithic skill file; load both references for every task; reduce the workflow to a single repository instruction.
 - **Why rejected:** A monolithic file repeats detail during simple fixes. Loading both references defeats selective retrieval. One repository instruction cannot express the audit and fix judgments, evidence boundaries, and artifact-specific traps.
-- **Status:** ACTIVE
+- **Status:** SUPERSEDED by 2026-12-14: Make static-text hygiene one cleanup step
 
 ## 2026-12-13: Make repository-wide static-text cleanup exhaustive
 
@@ -22,7 +30,7 @@
 - **Context:** The 16-run GPT-5.6 Sol Fast experiment showed a small consistency benefit but only three wins in eight comparisons. The candidate made better decisions about volatile measurements, while repeated reference reads added cost to otherwise clear cases.
 - **Alternatives considered:** Keep the existing load rules; remove the reference entirely; add more detailed instructions to the main skill.
 - **Why rejected:** Existing rules preserve avoidable overhead. Removing the reference would weaken repository sweeps. Adding broad detail to the main skill would undermine progressive disclosure.
-- **Status:** ACTIVE
+- **Status:** SUPERSEDED by 2026-12-14: Make static-text hygiene one cleanup step
 
 ## 2026-12-14: Keep cleanup evidence outside the target repository
 

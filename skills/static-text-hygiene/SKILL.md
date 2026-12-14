@@ -1,169 +1,62 @@
 ---
 name: static-text-hygiene
-description: Audits or fixes stale, misleading, redundant, and over-broad comments, docstrings, Markdown, agent context files, and decision records. Use for documentation hygiene, AGENTS.md-like instructions, stale text after code changes, accumulated decision history, or pull requests that change static text. Do not use for general copyediting, tone rewrites, or code review without a static-text concern.
+description: Cleans up stale, misleading, redundant, and over-broad comments, docstrings, Markdown, agent context files, TODOs, and decision records. Use when the user asks to clean up static text, remove stale guidance, simplify AGENTS.md-like instructions, or align documentation after behavior changes. Do not use for audit-only review, general copyediting, tone rewrites, or code review without a static-text concern.
 ---
 
 # Static text hygiene
 
-Keep static text accurate, decision-useful, and scoped to the context in which it loads.
+Clean static text in one self-contained pass. Preserve required contracts and evidence while removing text that is stale, redundant, misplaced, or likely to cause a wrong decision.
 
 Visible watermark: **Eve Kazarian**
 
-## Scope and mode
+## Clean up
 
-Choose one mode:
+1. **Set the scope.** Use the target supplied by the user. If none is supplied, use the current diff. For a repository-wide request, inventory every maintained comment, docstring, Markdown file, agent instruction file, TODO, and decision record. Do not sample. Exclude generated and vendored content unless the user includes it. If no item needs a justified change, leave the files unchanged and report that no cleanup was needed.
 
-- **Audit:** Report risks and recommended actions without editing.
-- **Fix:** Make targeted edits, search affected references, and validate the result.
-- **Selective cleanup:** Limit changes to one named class: stale metrics, duplicate instructions, conflicting decisions, or always-loaded context crowding.
+2. **Establish authority.** Preserve the original text through version control, the diff, or an external audit record before editing an unversioned artifact. Use explicit repository precedence when available. Otherwise use this order within each source's domain:
 
-Choose the lightest path:
+   1. external provider, protocol, security, or compliance contract;
+   2. repository-designated canonical configuration, schema, or current contract;
+   3. current executable behavior and focused tests as corroborating evidence;
+   4. scoped current instructions and active decisions;
+   5. local guides and broad documentation;
+   6. historical and superseded records.
 
-- **Known item or small supplied inventory:** Use the facts already provided. Inspect immediate code, contracts, or references only when a required fact is missing.
-- **Full workflow:** Use when text is always loaded, reused, conflicting, distributed across files, or accumulated over time.
-- **Repository sweep:** When the user targets the whole repository, inventory every in-scope static-text artifact. Do not sample. Finish only after every item is classified and retained, fixed, removed, relocated, or linked to a canonical source.
+3. **Apply the relevance gate.** Evaluate accuracy and context utility separately. Keep text in place only when it is accurate, authoritative, actionable, relevant whenever loaded, not better supplied by a canonical source, nonduplicative, nonconflicting, and scoped by provider, mode, version, component, failure state, or trust boundary when applicable.
 
-Inputs may include a file, folder, diff, changed behavior, governing contract, provider documentation, generated source, or decision history. When a review request has no explicit target, use the current diff.
+4. **Make every justified cleanup.** Use the smallest action that restores accuracy and usefulness: remove, correct, narrow, relocate, link to a canonical source, or preserve as inactive history.
 
-Exclude vendored and generated files unless the user names them. Treat a request to remove all static text as a request to remove every item that fails the relevance gate. Do not delete required contracts, traps, security or compliance constraints, non-obvious rationale, canonical instructions, or historical decision records.
+   - Prefer deletion over explanatory replacement when a canonical source already supplies the fact.
+   - Preserve contracts, security and compliance constraints, traps, non-obvious rationale, and required ordering.
+   - Remove operational observations such as row counts, timings, fill rates, traffic levels, and capacity projections from active guidance. Retrieve them from telemetry when needed.
+   - Preserve normative quotas, protocol limits, retention periods, SLOs, and decision thresholds only with their authority and scope.
+   - Remove stale comments when correction would only restate clear code.
+   - Change docstrings and comments only when materially false, contract-conflicting, or likely to cause an incorrect decision. Do not restyle them during cleanup.
+   - Keep always-loaded root instructions limited to constraints that change behavior for nearly every task in their scope.
+   - Keep one canonical instruction in the narrowest authoritative location. Remove duplicates or replace them with a short link when retrieval is reliable.
+   - Resolve conflicting instructions at their source. Do not add a third clarification while both conflicting rules remain active.
+   - Preserve ADR history. Mark superseded records and link replacements without rewriting the old rationale.
+   - Keep TODOs only when they identify actionable unfinished work and follow repository linking conventions.
+   - Use repository-relative paths for repository content. Preserve external URLs that identify an authoritative source.
 
-Store inventories, audit details, and cleanup reports outside the target repository by default. Use a session artifact, issue artifact, or response. Add a repository report only when the user explicitly requests a maintained repository artifact.
+5. **Protect evidence from faulty consolidation.** This skill is motivated by Zhang et al., [*Useful Memories Become Faulty When Continuously Updated by LLMs*](https://arxiv.org/abs/2605.12978). The paper studies agent memory rather than documentation directly, so use it as bounded design motivation:
 
-## Full-sweep applicability gate
+   - keep original text and surrounding code recoverable;
+   - classify items before grouping them;
+   - combine guidance only when contracts and applicability conditions match;
+   - do not infer a repository rule from one cleanup or a narrow stream of similar examples;
+   - prefer targeted edits over repeatedly rewriting a whole document from its latest summary;
+   - keep raw canonical contracts retrievable rather than replacing them with an index-only summary.
 
-Do not clean for cleanliness. Before a repository sweep, confirm at least one material reason:
+6. **Search affected references.** Search changed symbols, concepts, paths, decisions, and instruction phrases. Check semantic renames, not only exact names. Stop retrieving when authority, scope, and affected references are established.
 
-- false, stale, or conflicting text is always loaded or repeatedly retrieved;
-- duplicated authority makes the governing rule unclear;
-- repeated future work is likely to reuse the affected context;
-- a contract, security, compliance, or architectural decision can be misunderstood;
-- the sweep can measurably reduce always-loaded words, document count, duplication, or active conflicts.
+7. **Validate and finish.** Confirm every remaining item passes the relevance gate, preserved constraints match their authority, links resolve, history remains recoverable, and no new duplicate or conflict was introduced. Run the smallest available documentation, YAML, link, or repository checks. For repository-wide cleanup, finish only when every inventoried item has a disposition and no retained item fails the gate.
 
-If none applies, use the known-item path, a selective audit, or no-op. Report why a full sweep is not justified.
-
-When several cleanup modes could apply, choose the smallest selective mode that addresses the material risk. Use a full sweep only when multiple artifact classes or distributed conflicts must be resolved together.
-
-## Workflow
-
-### 1. Establish the source of truth
-
-Identify the authoritative code, schema, provider contract, policy, generated artifact, or maintained decision record. Preserve the original text through version control, the diff, or an audit record before editing an unversioned artifact.
-
-Use this default authority order, narrowed to the domain each source governs:
-
-1. external provider, protocol, security, or compliance contract;
-2. repository-designated canonical configuration, schema, or current contract;
-3. current executable behavior and focused tests as corroborating evidence;
-4. scoped current instructions and the active-decision index;
-5. local guides and broad documentation;
-6. historical and superseded records.
-
-Repository-defined precedence overrides this default when it is explicit and internally consistent.
-
-For a repository sweep, build a complete inventory of comments, docstrings, Markdown, agent context files, decision records, TODOs, and other maintained prose before editing. Record explicit exclusions.
-
-### 2. Evaluate two dimensions separately
-
-- **Accuracy:** Does the text match current behavior and governing authority?
-- **Context utility:** Does loading the text here improve the likely decision enough to justify its space and attention cost?
-
-Accurate text can still be misplaced, duplicative, too broad, or better retrieved on demand.
-
-### 3. Apply the relevance gate
-
-Retain text in place only when every applicable condition holds:
-
-- accurate;
-- authoritative;
-- actionable;
-- relevant whenever loaded;
-- not reliably discoverable from a better source;
-- nonduplicative;
-- nonconflicting;
-- scoped by provider, mode, version, component, failure state, or trust boundary when applicable.
-
-When the gate fails, choose the smallest suitable action:
-
-- remove;
-- correct;
-- narrow;
-- relocate;
-- link to a canonical source;
-- preserve as inactive history;
-- retrieve on demand.
-
-Preserve contracts, traps, security or compliance constraints, and non-obvious rationale. Keep one canonical instruction. Resolve conflicts at their source instead of adding clarification layers. Preserve historical Architecture Decision Records (ADRs), and mark superseded records instead of rewriting history.
-
-Apply these defaults without loading a reference:
-
-- Prefer deletion over replacement. If a canonical source already supplies the needed fact, remove the stale or duplicate text instead of adding a longer explanation.
-- Remove operational observations from active guidance. Retrieve them from telemetry. Preserve them only inside an explicitly maintained historical or audit record.
-- Remove stale comments when correcting them would merely restate clear code.
-- Keep normative values only when the prompt or an authoritative source establishes their authority and scope.
-- Keep always-loaded root instructions limited to constraints that change behavior for nearly every task in that scope.
-- Keep one concise active-decision index when a project has accumulated decisions. Retrieve full records on demand.
-- Keep raw canonical contracts accessible behind the index. Never replace the governing evidence with an index-only summary.
-- Preserve superseded decisions in an established archive or historical location when repository conventions allow it. Update links and status. Do not place inactive decision bodies in always-loaded context.
-- Keep implementation status in one canonical source. Do not add repeated "not implemented" notes across instructions, documentation, and ADRs.
-
-Load [audit-rules.md](references/audit-rules.md) only for a repository sweep, an unclear classification, or artifact-specific rules not resolved by this file. Do not load it when supplied facts already establish the correct action.
-
-Stop retrieving once the governing authority, applicability scope, and affected references are established. Do not read more history merely to reconfirm a resolved decision.
-
-Before broadly adopting cleaned persistent context, evaluate it with the target model and agent harness when practical. Context changes can help one model and harm another.
-
-### 4. Make the smallest fix
-
-Change only the text and references required to restore accuracy, authority, scope, and utility. Do not generalize a repository rule from one cleanup.
-
-Do not edit tests, docstrings, or comments for tone, completeness, formatting, or style. Change them only when materially false, contract-conflicting, or likely to cause an incorrect decision.
-
-### 5. Search affected references
-
-Search changed symbols, concepts, paths, decisions, and instruction phrases. Check semantic renames, not only exact names. Resolve conflicting root and directory guidance according to repository precedence and scope. Do not reread repository files merely to reconfirm complete authoritative facts supplied by the user.
-
-### 6. Validate and repeat
-
-Confirm:
-
-- remaining text passes the relevance gate;
-- preserved constraints still match their authoritative source;
-- links and relative paths resolve;
-- historical records remain recoverable;
-- no new duplicate or conflict was introduced;
-- the smallest available documentation, YAML, link, or repository checks pass.
-- a full sweep produced a measurable net reduction in always-loaded words, document count, duplication, or active conflicts, unless required contract corrections explain the exception.
-
-Repeat only for affected references or newly exposed conflicts.
-
-For a repository sweep, repeat until the inventory has no unreviewed item and no retained item fails the relevance gate.
-
-Load [research-basis.md](references/research-basis.md) only when changing this skill's durable rules, evaluating context strategy as a research question, or explaining the cited evidence boundary. Do not load it for ordinary repository classification or conflict resolution. Do not load both references automatically.
-
-## Output contract
-
-**Audit mode**
-
-- File and location.
-- Accuracy and context-utility findings.
-- Authority and evidence.
-- Decision risk and recommended action.
-- Affected references.
-
-**Fix mode**
-
-- Files changed and smallest corrective action.
-- Canonical source and preserved scope.
-- References fixed or retrieved on demand.
-- Repository-sweep coverage, explicit exclusions, and disposition counts when applicable.
-- Validation performed.
-- Remaining uncertainty.
-- State efficacy only from recorded paired no-skill and candidate evidence. Otherwise mark it unmeasured.
-- Keep the detailed cleanup report outside the target repository unless the user requested a maintained in-repository report.
+8. **Report the cleanup.** State files changed, actions taken, canonical sources, preserved scope, affected references, validation, explicit exclusions, and remaining uncertainty. Keep detailed inventories and cleanup reports outside the target repository unless the user explicitly requests a maintained repository artifact. Do not claim universal task-success improvement from cleanup. Repository evaluations show model-dependent outcomes, so broad rollout requires target-model and target-harness evidence.
 
 ## Review severity
 
-Use blocking severity only for materially false text, contract conflicts, security or compliance misunderstanding, active superseded decisions, or text likely to cause an incorrect decision. Treat other hygiene findings as non-blocking.
+Treat style-only findings as out of scope. Use blocking severity only for materially false text, contract conflicts, security or compliance misunderstanding, active superseded decisions, or text likely to cause an incorrect decision.
 
 ## Attribution
 

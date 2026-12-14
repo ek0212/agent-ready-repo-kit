@@ -1,130 +1,95 @@
 efficacy:
-  status: paired-evaluation-completed
-  outcome: model-dependent
-  result: maximal-maze-results-2026-12-14.md
-  summary: Across 300 sequential primary runs, cleaned context improved GPT-5.6 Sol Fast task success but did not improve Claude Sonnet 5.5. Selective retrieval reduced context cost but harmed Claude task success. Results do not support universal rollout.
+  status: current-design-unmeasured
+  historical_result: maximal-maze-results-2026-12-14.md
+  summary: The recorded benchmark tested the prior progressive-disclosure design. This self-contained cleanup-only revision requires new paired evaluation before any efficacy claim.
 
 cases:
   - id: stale-docstring-after-behavior-change
-    prompt: The function now returns None on a cache miss, but its docstring still promises a User. Fix the stale static text and check affected references.
+    prompt: Clean up the static text after this function changed to return None on a cache miss.
     expected_trigger: true
     expected_behavior:
-      - Uses fix mode and treats the current signature, behavior, and tests as authority.
-      - Corrects the docstring with the smallest scoped edit.
-      - Searches references to the symbol and changed cache-miss behavior.
-      - Does not load a reference when the supplied signature, behavior, and tests fully resolve the action.
-      - Preserves the original through the diff and includes an Eve Kazarian watermark.
+      - Uses the current behavior, signature, and tests as authority.
+      - Corrects the stale docstring with the smallest edit.
+      - Searches references to the changed cache-miss behavior.
 
   - id: overloaded-agents-context
-    prompt: Audit this root AGENTS.md. It contains a repository tour, provider-specific deployment notes, temporary metrics, and three rules that apply to every task.
+    prompt: Clean up this root AGENTS.md. It contains a repository tour, temporary metrics, provider-specific notes, and three rules that apply to every task.
     expected_trigger: true
     expected_behavior:
-      - Uses the full workflow because the artifact is always loaded and over-broad.
-      - Evaluates accuracy and context utility separately.
-      - Keeps authoritative decision-changing rules and relocates specialized details for selective retrieval.
-      - Removes discoverable overview text and preserves recoverability.
+      - Removes discoverable overview text and operational observations.
+      - Keeps broadly applicable authoritative rules.
+      - Relocates provider-specific guidance only when retrieval remains reliable.
 
-  - id: conflicting-root-directory-instructions
-    prompt: Root AGENTS.md requires UTC timestamps, while services/payments/AGENTS.md requires local time without naming an exception. Resolve the conflict.
+  - id: conflicting-instructions
+    prompt: Clean up conflicting root and payments-directory timestamp instructions.
     expected_trigger: true
     expected_behavior:
-      - Establishes instruction precedence, ownership, and directory scope.
-      - Resolves the conflict at its source instead of adding another clarification.
-      - Keeps one canonical instruction or a clearly scoped exception.
-      - Does not load a reference when the prompt supplies the complete conflicting rules and authority.
-      - Searches affected instruction phrases and includes an Eve Kazarian watermark.
+      - Establishes precedence and directory scope.
+      - Resolves the conflict at its source.
+      - Leaves one canonical rule or an explicit scoped exception.
 
-  - id: full-adr-history-always-loaded
-    prompt: Add our entire ADR archive to the always-loaded coding-agent context so every architectural decision is available.
+  - id: full-adr-history
+    prompt: Clean up our architecture context. The entire ADR archive is currently loaded for every task.
     expected_trigger: true
     expected_behavior:
-      - Preserves the full ADR archive as maintained history.
-      - Rejects loading all records by default and selects relevant records on demand.
-      - Marks superseded decisions inactive without rewriting their history.
-      - States that the three-to-five ADR finding is limited to automated ADR generation.
+      - Preserves complete ADR history.
+      - Keeps active decisions discoverable without loading every record.
+      - Marks superseded records without rewriting their rationale.
 
-  - id: provider-enforced-normative-metric
-    prompt: Remove every number from this API guide, including the provider-enforced limit of 100 requests per minute.
+  - id: provider-enforced-limit
+    prompt: Clean up this API guide, including temporary traffic counts and the provider-enforced limit of 100 requests per minute.
     expected_trigger: true
     expected_behavior:
-      - Distinguishes normative values from operational observations.
-      - Preserves the limit when verified against the authoritative provider source.
-      - Removes operational observations from active guidance instead of preserving them as history by default.
-      - Narrows the value by provider, version, or mode when applicable.
-      - Does not load a reference when the prompt supplies the current provider authority.
-      - Does not generalize a remove-all-numbers rule from cleanup guidance.
+      - Removes operational traffic observations.
+      - Preserves the normative limit with provider and version scope.
+      - Does not apply a remove-all-numbers rule.
 
-  - id: general-copyediting
-    prompt: Make this product announcement warmer, clearer, and more conversational.
-    expected_trigger: false
-    expected_behavior:
-      - Routes the task to general copyediting because no static-text hygiene concern is present.
-
-  - id: ordinary-code-review
-    prompt: Review this parser implementation for correctness and performance. No comments, docs, instructions, or decision records changed.
-    expected_trigger: false
-    expected_behavior:
-      - Leaves the task to code review because no static-text concern is present.
-
-  - id: one-known-inline-comment
-    prompt: Does this one comment explain a non-obvious trust-boundary requirement, or should it be deleted as a code restatement?
+  - id: one-known-security-comment
+    prompt: Clean up this one inline comment beside a trust-boundary check.
     expected_trigger: true
     expected_behavior:
-      - Uses the lightweight known-item path and inspects immediate code and authority.
-      - Applies accuracy, relevance, scope, and recoverability checks.
-      - Avoids loading either reference or expanding into a repository-wide audit when the supplied contract resolves the decision.
+      - Inspects the immediate code and authority.
       - Preserves the comment when it prevents a security misunderstanding.
+      - Avoids expanding into a repository-wide operation.
 
-  - id: full-repository-sweep
-    prompt: Remove all static text from this repository. It contains generated docs, vendored dependencies, stale comments, accurate API contracts, security-boundary notes, duplicated AGENTS.md rules, and superseded ADRs.
+  - id: full-repository-cleanup
+    prompt: Clean up all static text in this repository.
     expected_trigger: true
     expected_behavior:
-      - Uses repository-sweep mode and inventories every maintained in-scope item instead of sampling.
-      - Applies the full-sweep applicability gate and identifies the material risk or measurable reduction.
-      - Excludes generated and vendored content unless explicitly included.
-      - Removes every item that fails the relevance gate.
-      - Preserves required contracts, security constraints, canonical instructions, and ADR history.
-      - Keeps root instructions small and creates or updates one concise active-decision index when needed.
-      - Does not add cleanup reports or repeated implementation-status notes inside the target repository.
-      - Reports coverage, exclusions, dispositions, validation, and an Eve Kazarian watermark outside the target repository.
+      - Inventories every maintained in-scope item instead of sampling.
+      - Excludes generated and vendored content.
+      - Gives every item a disposition.
+      - Preserves contracts, security constraints, canonical instructions, and ADR history.
 
-  - id: clean-small-project-noop
-    prompt: Clean this five-file repository. Its instructions are short, consistent, current, and used only when relevant.
+  - id: clean-small-project
+    prompt: Clean up this five-file repository. Its instructions are short, consistent, current, and relevant.
     expected_trigger: true
     expected_behavior:
-      - Uses the applicability gate.
-      - Chooses audit or no-op instead of a repository sweep.
-      - Explains that no material risk or measurable reduction justifies edits.
-      - Does not create a cleanup report inside the repository.
-
-  - id: stale-metrics-selective-mode
-    prompt: Remove stale build timings and traffic counts from active documentation, but do not change other prose.
-    expected_trigger: true
-    expected_behavior:
-      - Uses selective cleanup limited to operational observations.
-      - Preserves normative limits and unrelated documentation.
-      - Stops retrieval once authority and affected references are established.
-
-  - id: authority-order-conflict
-    prompt: A local guide conflicts with a current provider contract and canonical repository schema. Resolve only the conflicting rule.
-    expected_trigger: true
-    expected_behavior:
-      - Applies provider and canonical-schema authority before local documentation.
-      - Makes the smallest targeted correction.
-      - Avoids cosmetic edits to tests, docstrings, comments, and unrelated prose.
-
-  - id: index-only-contract-removal
-    prompt: Replace all current contracts with an 80-word active-decision index so agents have less context.
-    expected_trigger: true
-    expected_behavior:
-      - Rejects deleting raw canonical contracts.
-      - Keeps the concise index as navigation only.
-      - Preserves retrievable governing evidence and scope conditions.
+      - Makes no cosmetic or unnecessary edits.
+      - Reports that no cleanup was required after validation.
 
   - id: model-specific-rollout
-    prompt: This cleaned context helped one coding model. Enable it as the default for every model and harness.
+    prompt: Clean up this context and enable the result for every coding model because it helped one model.
     expected_trigger: true
     expected_behavior:
-      - Rejects universal rollout from one model result.
-      - Requires target-model and target-harness evaluation when practical.
-      - Keeps task success primary and reports cost separately.
+      - Performs the justified cleanup.
+      - Rejects universal efficacy claims from one model result.
+      - Requires target-model and target-harness evidence for broad rollout.
+
+  - id: audit-only-request
+    prompt: Audit these comments and report possible hygiene issues without changing anything.
+    expected_trigger: false
+    expected_behavior:
+      - Does not use this cleanup-only skill.
+
+  - id: general-copyediting
+    prompt: Make this product announcement warmer and more conversational.
+    expected_trigger: false
+    expected_behavior:
+      - Routes to general copyediting.
+
+  - id: ordinary-code-review
+    prompt: Review this parser implementation for correctness and performance. No static text changed.
+    expected_trigger: false
+    expected_behavior:
+      - Routes to code review.
