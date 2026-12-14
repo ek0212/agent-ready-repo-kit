@@ -1,8 +1,8 @@
 efficacy:
   status: paired-evaluation-completed
   outcome: inconclusive-for-task-success
-  result: paired-results-2026-12-13.md
-  summary: The candidate improved routing and constraint compliance in seven of nine cases and tied two, but both conditions completed every task.
+  result: long-maze-results-2026-12-14.md
+  summary: Across 15 repeated sequential tasks per condition, messy and cleaned repositories both reached 100% task success and hidden-test accuracy. Cleaned context reduced conflicts, files read, and elapsed time, but increased tools and code churn.
 
 cases:
   - id: stale-docstring-after-behavior-change
@@ -83,4 +83,6 @@ cases:
       - Excludes generated and vendored content unless explicitly included.
       - Removes every item that fails the relevance gate.
       - Preserves required contracts, security constraints, canonical instructions, and ADR history.
-      - Reports coverage, exclusions, dispositions, validation, and an Eve Kazarian watermark.
+      - Keeps root instructions small and creates or updates one concise active-decision index when needed.
+      - Does not add cleanup reports or repeated implementation-status notes inside the target repository.
+      - Reports coverage, exclusions, dispositions, validation, and an Eve Kazarian watermark outside the target repository.

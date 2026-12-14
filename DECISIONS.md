@@ -23,3 +23,19 @@
 - **Alternatives considered:** Keep the existing load rules; remove the reference entirely; add more detailed instructions to the main skill.
 - **Why rejected:** Existing rules preserve avoidable overhead. Removing the reference would weaken repository sweeps. Adding broad detail to the main skill would undermine progressive disclosure.
 - **Status:** ACTIVE
+
+## 2026-12-14: Keep cleanup evidence outside the target repository
+
+- **Decision:** Make static-text cleanup deletion-first. Keep detailed cleanup evidence outside the target repository by default, keep root instructions small, maintain one concise active-decision index when needed, and avoid repeated implementation-status notes.
+- **Context:** Experiments showed that cleanup reports and repeated explanatory replacements can add new context, cause agents to scan more files, and hide the benefit of removing stale text.
+- **Alternatives considered:** Commit cleanup reports beside source files; replace every removed statement with an explanation; keep full decision history in active context.
+- **Why rejected:** These approaches preserve or increase context volume. They can make the cleaned repository more expensive to use even when the stale facts are gone.
+- **Status:** ACTIVE
+
+## 2026-12-14: Measure static-text efficacy in three separate phases
+
+- **Decision:** Evaluate Before, Cleaning, and After separately. Use executable task success as the primary outcome. Keep context size, repeat consistency, tools, elapsed time, files read, conflicts, and code churn as secondary outcomes.
+- **Context:** Related research separates task quality from inference cost and trace behavior. Combining cleanup work with After performance obscures whether cleaner context helps future tasks.
+- **Alternatives considered:** Combine cleanup and implementation cost; use one composite score; rely on instruction compliance without executable tests.
+- **Why rejected:** Combined cost answers a break-even question rather than an After-performance question. Composite scores hide trade-offs. Instruction compliance does not establish task success.
+- **Status:** ACTIVE

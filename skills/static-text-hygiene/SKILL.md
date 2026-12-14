@@ -26,6 +26,8 @@ Inputs may include a file, folder, diff, changed behavior, governing contract, p
 
 Exclude vendored and generated files unless the user names them. Treat a request to remove all static text as a request to remove every item that fails the relevance gate. Do not delete required contracts, traps, security or compliance constraints, non-obvious rationale, canonical instructions, or historical decision records.
 
+Store inventories, audit details, and cleanup reports outside the target repository by default. Use a session artifact, issue artifact, or response. Add a repository report only when the user explicitly requests a maintained repository artifact.
+
 ## Workflow
 
 ### 1. Establish the source of truth
@@ -68,9 +70,14 @@ Preserve contracts, traps, security or compliance constraints, and non-obvious r
 
 Apply these defaults without loading a reference:
 
+- Prefer deletion over replacement. If a canonical source already supplies the needed fact, remove the stale or duplicate text instead of adding a longer explanation.
 - Remove operational observations from active guidance. Retrieve them from telemetry. Preserve them only inside an explicitly maintained historical or audit record.
 - Remove stale comments when correcting them would merely restate clear code.
 - Keep normative values only when the prompt or an authoritative source establishes their authority and scope.
+- Keep always-loaded root instructions limited to constraints that change behavior for nearly every task in that scope.
+- Keep one concise active-decision index when a project has accumulated decisions. Retrieve full records on demand.
+- Preserve superseded decisions in an established archive or historical location when repository conventions allow it. Update links and status. Do not place inactive decision bodies in always-loaded context.
+- Keep implementation status in one canonical source. Do not add repeated "not implemented" notes across instructions, documentation, and ADRs.
 
 Load [audit-rules.md](references/audit-rules.md) only for a repository sweep, an unclear classification, or artifact-specific rules not resolved by this file. Do not load it when supplied facts already establish the correct action.
 
@@ -118,6 +125,7 @@ Load [research-basis.md](references/research-basis.md) only when changing this s
 - Validation performed.
 - Remaining uncertainty.
 - State efficacy only from recorded paired no-skill and candidate evidence. Otherwise mark it unmeasured.
+- Keep the detailed cleanup report outside the target repository unless the user requested a maintained in-repository report.
 
 ## Review severity
 

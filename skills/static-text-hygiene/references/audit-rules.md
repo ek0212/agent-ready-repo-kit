@@ -87,6 +87,8 @@ Apply stricter rules to always-loaded files such as root agent instructions:
 
 Directory-level instructions may narrow root guidance for that subtree. They should name their scope and must not silently contradict an authoritative root contract.
 
+Keep the root file as a small behavior-changing layer. Do not use it as a repository tour, decision archive, cleanup log, or implementation-status ledger.
+
 ## Repository sweeps
 
 When the whole repository is in scope:
@@ -100,6 +102,8 @@ When the whole repository is in scope:
 7. Report inventory coverage, exclusions, and counts by disposition.
 
 Do not use a blanket comment or Markdown deletion command. Classification must happen before removal because some static text is part of the repository's contract or safety boundary.
+
+Write the sweep inventory and detailed report outside the target repository unless the user explicitly requests a maintained repository artifact.
 
 ## Artifact-specific rules
 
@@ -129,6 +133,7 @@ Do not use a blanket comment or Markdown deletion command. Classification must h
 - Replace volatile observations with generated data or a live source.
 - Remove duplicate guidance and event-specific narratives with no continuing decision value.
 - Use titles that describe the maintained subject, not the event that created the page.
+- Keep implementation status in one canonical source. Delete repeated status notes elsewhere.
 
 ### ADRs
 
@@ -136,6 +141,8 @@ Do not use a blanket comment or Markdown deletion command. Classification must h
 - Add status and supersession links without rewriting historical claims.
 - Retrieve relevant records by decision topic or dependency.
 - Do not inject the full ADR archive into every task.
+- Maintain a concise active-decision index when decision volume makes discovery costly.
+- Use an established archive or historical directory for superseded records when repository conventions permit moving them. Update inbound links and leave active records in the primary decision path.
 
 ## Numbers and authority
 
