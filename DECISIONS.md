@@ -39,3 +39,19 @@
 - **Alternatives considered:** Combine cleanup and implementation cost; use one composite score; rely on instruction compliance without executable tests.
 - **Why rejected:** Combined cost answers a break-even question rather than an After-performance question. Composite scores hide trade-offs. Instruction compliance does not establish task success.
 - **Status:** ACTIVE
+
+## 2026-12-14: Gate full sweeps by material risk and measurable reduction
+
+- **Decision:** Require a full-sweep applicability gate, explicit authority precedence, retrieval stopping, and measurable context reduction. Support selective cleanup modes and prohibit cosmetic test, docstring, and comment edits.
+- **Context:** The benchmark found no task-success improvement from broad cleanup, while cleanup and later implementation could add tools and churn. Full sweeps need a defensible expected benefit.
+- **Alternatives considered:** Run full sweeps whenever requested; use a fixed word-count threshold; allow general documentation polishing during cleanup.
+- **Why rejected:** Unconditional sweeps can cost more than they save. One threshold does not fit every repository. Cosmetic edits obscure the causal effect and increase churn.
+- **Status:** ACTIVE
+
+## 2026-12-14: Require model-specific rollout evidence
+
+- **Decision:** Prefer selective cleanup over unconditional full sweeps, keep canonical contracts retrievable behind indexes, and evaluate cleaned context with the target model and harness before broad rollout.
+- **Context:** A 340-agent benchmark found cleaned context improved GPT-5.6 Sol Fast but did not improve Claude Sonnet 5.5. Index-only context failed badly, while partial cleanup often retained accuracy with lower cost.
+- **Alternatives considered:** Treat one model result as universal; replace contracts with a short index; default to zero persistent context.
+- **Why rejected:** Context effects interacted with the model. Index-only summaries removed necessary applicability detail. Zero persistent context reduced cost but also reduced task success in several conditions.
+- **Status:** ACTIVE

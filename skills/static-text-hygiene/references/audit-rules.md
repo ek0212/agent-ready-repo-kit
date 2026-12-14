@@ -93,6 +93,7 @@ Keep the root file as a small behavior-changing layer. Do not use it as a reposi
 
 When the whole repository is in scope:
 
+1. Apply the full-sweep applicability gate. Use a selective mode or no-op when no material risk or measurable reduction exists.
 1. Enumerate maintained Markdown, agent context files, ADRs, source comments, docstrings, TODOs, and repository-specific prose.
 2. Exclude generated, vendored, dependency, build-output, and version-control directories unless explicitly included.
 3. Classify every discovered item. Do not infer repository-wide cleanliness from a sample.
@@ -100,6 +101,7 @@ When the whole repository is in scope:
 5. Preserve required contracts, traps, security or compliance constraints, non-obvious rationale, canonical instructions, and ADR history.
 6. Search after edits to catch stale references and newly orphaned links.
 7. Report inventory coverage, exclusions, and counts by disposition.
+8. Compare before and after context metrics. Record always-loaded words, document count, duplicates, and active conflicts when measurable.
 
 Do not use a blanket comment or Markdown deletion command. Classification must happen before removal because some static text is part of the repository's contract or safety boundary.
 
@@ -113,12 +115,14 @@ Write the sweep inventory and detailed report outside the target repository unle
 - Describe inputs, outputs, errors, side effects, and non-obvious invariants required by repository convention.
 - Remove implementation chronology and operational measurements.
 - Update the docstring in the same change as a contract change.
+- Do not expand or restyle an accurate docstring during hygiene work.
 
 ### Inline comments
 
 - Keep security constraints, non-obvious workarounds, regulatory requirements, and traps.
 - Remove code restatements, commented-out code, and obsolete TODOs.
 - Prefer clearer code when naming or structure can remove the need for commentary.
+- Do not rewrite an accurate comment for tone or completeness.
 
 ### Agent context files
 
@@ -143,6 +147,7 @@ Write the sweep inventory and detailed report outside the target repository unle
 - Do not inject the full ADR archive into every task.
 - Maintain a concise active-decision index when decision volume makes discovery costly.
 - Use an established archive or historical directory for superseded records when repository conventions permit moving them. Update inbound links and leave active records in the primary decision path.
+- Keep full canonical contracts retrievable. An index is navigation, not a replacement for governing evidence.
 
 ## Numbers and authority
 

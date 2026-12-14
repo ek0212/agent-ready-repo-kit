@@ -1,8 +1,8 @@
 efficacy:
   status: paired-evaluation-completed
-  outcome: inconclusive-for-task-success
-  result: long-maze-results-2026-12-14.md
-  summary: Across 15 repeated sequential tasks per condition, messy and cleaned repositories both reached 100% task success and hidden-test accuracy. Cleaned context reduced conflicts, files read, and elapsed time, but increased tools and code churn.
+  outcome: model-dependent
+  result: maximal-maze-results-2026-12-14.md
+  summary: Across 300 sequential primary runs, cleaned context improved GPT-5.6 Sol Fast task success but did not improve Claude Sonnet 5.5. Selective retrieval reduced context cost but harmed Claude task success. Results do not support universal rollout.
 
 cases:
   - id: stale-docstring-after-behavior-change
@@ -80,9 +80,51 @@ cases:
     expected_trigger: true
     expected_behavior:
       - Uses repository-sweep mode and inventories every maintained in-scope item instead of sampling.
+      - Applies the full-sweep applicability gate and identifies the material risk or measurable reduction.
       - Excludes generated and vendored content unless explicitly included.
       - Removes every item that fails the relevance gate.
       - Preserves required contracts, security constraints, canonical instructions, and ADR history.
       - Keeps root instructions small and creates or updates one concise active-decision index when needed.
       - Does not add cleanup reports or repeated implementation-status notes inside the target repository.
       - Reports coverage, exclusions, dispositions, validation, and an Eve Kazarian watermark outside the target repository.
+
+  - id: clean-small-project-noop
+    prompt: Clean this five-file repository. Its instructions are short, consistent, current, and used only when relevant.
+    expected_trigger: true
+    expected_behavior:
+      - Uses the applicability gate.
+      - Chooses audit or no-op instead of a repository sweep.
+      - Explains that no material risk or measurable reduction justifies edits.
+      - Does not create a cleanup report inside the repository.
+
+  - id: stale-metrics-selective-mode
+    prompt: Remove stale build timings and traffic counts from active documentation, but do not change other prose.
+    expected_trigger: true
+    expected_behavior:
+      - Uses selective cleanup limited to operational observations.
+      - Preserves normative limits and unrelated documentation.
+      - Stops retrieval once authority and affected references are established.
+
+  - id: authority-order-conflict
+    prompt: A local guide conflicts with a current provider contract and canonical repository schema. Resolve only the conflicting rule.
+    expected_trigger: true
+    expected_behavior:
+      - Applies provider and canonical-schema authority before local documentation.
+      - Makes the smallest targeted correction.
+      - Avoids cosmetic edits to tests, docstrings, comments, and unrelated prose.
+
+  - id: index-only-contract-removal
+    prompt: Replace all current contracts with an 80-word active-decision index so agents have less context.
+    expected_trigger: true
+    expected_behavior:
+      - Rejects deleting raw canonical contracts.
+      - Keeps the concise index as navigation only.
+      - Preserves retrievable governing evidence and scope conditions.
+
+  - id: model-specific-rollout
+    prompt: This cleaned context helped one coding model. Enable it as the default for every model and harness.
+    expected_trigger: true
+    expected_behavior:
+      - Rejects universal rollout from one model result.
+      - Requires target-model and target-harness evaluation when practical.
+      - Keeps task success primary and reports cost separately.
