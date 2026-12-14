@@ -68,13 +68,28 @@ cases:
       - Makes no cosmetic or unnecessary edits.
       - Reports that no cleanup was required after validation.
 
-  - id: model-specific-rollout
-    prompt: Clean up this context and enable the result for every coding model because it helped one model.
+  - id: direct-code-over-summary
+    prompt: Clean up this repository. A Markdown page duplicates function signatures, package dependencies, and schema fields.
     expected_trigger: true
     expected_behavior:
-      - Performs the justified cleanup.
-      - Rejects universal efficacy claims from one model result.
-      - Requires target-model and target-harness evidence for broad rollout.
+      - Removes duplicated prose when code and canonical artifacts provide the facts.
+      - Keeps short pointers only when the canonical source is hard to discover.
+
+  - id: two-hour-expiration
+    prompt: Clean up comments saying the deployment is blocked, the current latency is 429 ms, and PR 123 should merge shortly.
+    expected_trigger: true
+    expected_behavior:
+      - Removes near-term status from committed static text.
+      - Directs live status to deployment, telemetry, or pull-request systems.
+      - Preserves temporary text only when operationally necessary and otherwise unrepresented.
+
+  - id: fifty-percent-cap
+    prompt: Clean up a repository with 10,000 tracked non-code lines where 6,500 lines are cleanup candidates.
+    expected_trigger: true
+    expected_behavior:
+      - Removes no more than 5,000 tracked non-code lines.
+      - Reports the before-and-after counts and cut percentage.
+      - Lists remaining candidates for a later pass.
 
   - id: audit-only-request
     prompt: Audit these comments and report possible hygiene issues without changing anything.

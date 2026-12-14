@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-14: Use direct-code-first cleanup with a 50% cap
+
+- **Decision:** Structure `static-text-hygiene` as Overview, Prerequisites, Execution Steps, Examples, and Limitations. Prefer direct code and canonical artifacts over summaries, remove text likely to expire within two hours, and never cut more than 50% of tracked non-code text in one cleanup.
+- **Context:** The skill should focus on repositories with excessive Markdown, comments, and non-code text. The user requested concrete examples and a hard deletion boundary.
+- **Alternatives considered:** Keep the abstract relevance-gate format; retain model-evaluation guidance; apply cleanup without a quantitative cap.
+- **Why rejected:** The abstract format obscures the intended action. Model-evaluation guidance is outside the requested four principles. An uncapped cleanup can remove too much context in one pass.
+- **Status:** ACTIVE
+
 ## 2026-12-14: Make static-text hygiene one cleanup step
 
 - **Decision:** Use one self-contained `Clean up` operation. Remove audit and fix modes, selective reference loading, and separate rule files. Keep the essential authority, evidence-preservation, artifact, validation, and research safeguards directly in `SKILL.md`.
