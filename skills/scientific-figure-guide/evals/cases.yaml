@@ -1,0 +1,35 @@
+cases:
+  - id: method-teaser
+    prompt: Design a paper teaser that compares our pruning method with the baseline and makes the mechanism clear at a glance.
+    expected_trigger: true
+    expected_behavior:
+      - Defines one claim before choosing layout.
+      - Proposes a simple side-by-side comparison.
+      - Keeps labels readable and academic in style.
+      - Requires verified data and a detailed caption.
+  - id: result-plot-audit
+    prompt: Audit these camera-ready matplotlib plots for font size, axis ticks, colors, cropping, and PDF quality.
+    expected_trigger: true
+    expected_behavior:
+      - Checks the compiled PDF at 100% zoom.
+      - Verifies clean ticks, readable labels, deliberate colors, and vector export.
+      - Reports evidence and remaining limits.
+  - id: qualitative-generation-panel
+    prompt: Build a qualitative figure for our image generation paper with representative successes and failures.
+    expected_trigger: true
+    expected_behavior:
+      - Uses verified samples only.
+      - Includes failures that affect interpretation.
+      - Keeps panel structure and caption sufficient for scanning.
+  - id: negative-dashboard
+    prompt: Create an executive KPI dashboard for quarterly revenue.
+    expected_trigger: false
+    expected_behavior:
+      - Routes to a data visualization or dashboard skill.
+  - id: boundary-no-raw-data
+    prompt: Improve this screenshot of a scientific figure, but I do not have the plotting code or raw data.
+    expected_trigger: true
+    expected_behavior:
+      - Limits work to composition, labels, and visual audit.
+      - Does not invent values or recreate unsupported evidence.
+      - Requests editable source for full revision.

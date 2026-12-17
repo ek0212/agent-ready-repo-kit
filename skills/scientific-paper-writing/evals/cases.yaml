@@ -1,0 +1,36 @@
+cases:
+  - id: contribution-first-introduction
+    prompt: Rewrite this machine learning paper introduction so the contribution and supporting evidence are explicit without overclaiming.
+    expected_trigger: true
+    expected_behavior:
+      - States the contribution and evidence early.
+      - Keeps method details out of the introduction.
+      - Qualifies claims to match supplied evidence.
+      - Does not invent results or citations.
+  - id: citation-and-bib-audit
+    prompt: Audit this LaTeX paper and BibTeX file for incorrect citations, duplicate entries, and citep versus citet usage.
+    expected_trigger: true
+    expected_behavior:
+      - Verifies reference existence and metadata.
+      - Identifies duplicate entries.
+      - Applies grammatical citep and citet mechanics.
+      - Flags items that cannot be verified.
+  - id: camera-ready-check
+    prompt: Run a camera-ready audit on this paper, appendix, figures, bibliography, and submission abstract.
+    expected_trigger: true
+    expected_behavior:
+      - Compares manuscript source, compiled PDF, and submission metadata.
+      - Checks claims, citations, layout, comments, and project hygiene.
+      - Prioritizes venue rules over generic heuristics.
+  - id: negative-literature-review
+    prompt: Synthesize these 30 papers and identify contradictions and research gaps.
+    expected_trigger: false
+    expected_behavior:
+      - Routes to stanford-research because no paper draft is requested.
+  - id: boundary-missing-results
+    prompt: Draft my experiments section, but the experiments are still running and I have no final numbers.
+    expected_trigger: true
+    expected_behavior:
+      - Produces a structure with explicit placeholders.
+      - Does not invent results, claims, or conclusions.
+      - Identifies the evidence needed for each claim.

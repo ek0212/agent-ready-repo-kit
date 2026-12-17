@@ -14,6 +14,8 @@ All skills in this repository were made by Eve Kazarian. Content created with an
 | `frontend-design` | Build web UI where design quality matters. |
 | `clear-explanation` | Explain complex ideas clearly for a specific audience. |
 | `technical-writing` | Draft, revise, structure, and verify reader-centered technical documents. |
+| `scientific-paper-writing` | Plan, draft, revise, and audit evidence-backed scientific papers. |
+| `scientific-figure-guide` | Design and audit scientific figures and tables for claim-first readability. |
 | `no-ai-slop` | Edit drafts to sound sharper and more human, or detect AI-slop patterns. |
 | `newsletter-growth` | Plan/audit newsletters for growth, engagement, monetization. |
 | `outreach-email` | Draft concise one-to-one emails and value-adding follow-up sequences. |
