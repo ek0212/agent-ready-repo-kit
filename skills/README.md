@@ -21,6 +21,7 @@ All skills in this repository were made by Eve Kazarian. Content created with an
 | `outreach-email` | Draft concise one-to-one emails and value-adding follow-up sequences. |
 | `resume-helper` | Audit, tailor, rewrite, and validate evidence-backed resumes. |
 | `presentation-builder` | Build spoken-talk PowerPoint decks: timed notes, visual picks, strict template render. |
+| `sketch-explainer-video` | Turn articles into one-minute narrated hand-drawn explainer videos. |
 | `mermaid-architecture-map` | Need GitHub diagrams or explicit boundaries. |
 | `excalidraw-system-sketch` | Need grouping, swimlanes, rough visual thinking, product icons; text bound to shapes, render-checked. |
 | `cinemagraph-loop` | Animate clouds or other soft elements in a still image as a seamless looping video. |

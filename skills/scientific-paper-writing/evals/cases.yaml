@@ -16,25 +16,27 @@ cases:
       - Identifies duplicate entries.
       - Applies grammatical citep and citet mechanics.
       - Flags items that cannot be verified.
-  - id: code-and-experiment-cost
-    prompt: Draft the method and experiment-cost sections from this repository, run logs, token usage, cloud bill, and official model pricing page.
+  - id: code-and-adoption-cost
+    prompt: Draft a section recommending that readers use this agent skill, open-source framework, and paid planning subscription at home. Use the repository, token usage, and official pricing pages.
     expected_trigger: true
     expected_behavior:
       - Explains source-code behavior through purpose, inputs, transformation, outputs, and experimental role.
       - Avoids variable and file names unless needed for reproduction or audit.
-      - Calculates model and total experiment costs from documented rates and observed usage.
-      - Boldfaces important rates and totals.
+      - Estimates one skill run from token usage and documented model rates.
+      - Separates free license, required paid dependencies, subscription, one-time, recurring, and per-use costs.
+      - Places bold reader-facing costs beside each recommendation.
       - Labels assumptions, access dates, ranges, and unknown categories.
+      - Does not substitute the research team's total experiment budget.
   - id: negative-literature-review
     prompt: Synthesize these 30 papers and identify contradictions and research gaps.
     expected_trigger: false
     expected_behavior:
       - Routes to stanford-research because no paper draft is requested.
   - id: boundary-missing-results
-    prompt: Draft my experiments section, but the experiments are still running and I have no final results, token totals, or complete billing records.
+    prompt: Draft my experiments section, but the experiments are still running and I recommend a paid analysis tool whose public pricing I cannot verify.
     expected_trigger: true
     expected_behavior:
       - Produces a structure with explicit placeholders.
       - Does not invent results, claims, or conclusions.
       - Identifies the evidence needed for each claim.
-      - Marks unavailable costs as unknown instead of zero.
+      - Marks the reader's unavailable adoption cost as unknown instead of zero.

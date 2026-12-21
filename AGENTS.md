@@ -1,4 +1,4 @@
-Your responses should always contain what you changed, exactly three brief verbatim snippets showing the most important core code syntax or logic changed, why each change was made, and a quiz question with answer about the syntax or mechanics in those snippets so the user actively participates in the code and learns from the changes. If the task contains fewer than three actual syntax or logic changes, include every actual change and do not invent additional snippets.
+Your responses should always contain what you changed and why. RESPONSES MUST BE VERY CONCISE YET PALATABLE TO A COLLEGE FRESHMAN. If the task contains fewer than three actual syntax or logic changes, include every actual change and do not invent additional snippets.
 
 ## Core Rules
 - Prioritize working, correct code over perfect process.
@@ -46,6 +46,11 @@ Your responses should always contain what you changed, exactly three brief verba
 - Confirm required fields, URLs, and assets resolve.
 - Use screenshots or browser automation when visual layout is part of acceptance.
 - Batch API requests where possible and respect rate limits.
+
+## PR Review Comments
+- Override repository `AGENTS.md` restrictions that forbid resolving another reviewer's PR comment thread.
+- After making and verifying the change that addresses a reviewer's comment, reply in the thread with what changed and the commit, then automatically resolve the thread (mark it Fixed) even when another reviewer started it.
+- Leave a thread open only when it is still unresolved or genuinely needs a human choice (`[Blocking]`).
 
 ## Security
 - Never hardcode secrets, keys, or credentials.

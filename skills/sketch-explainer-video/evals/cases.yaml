@@ -1,0 +1,36 @@
+cases:
+  - id: article-to-film
+    prompt: Turn this blog post into a one-minute hand-drawn narrated explainer video.
+    expected_trigger: true
+    expected_behavior:
+      - Extracts one core question and answer from the source.
+      - Creates a treatment, about nine narration lines, and six to nine visual beats.
+      - Uses the pastel tablet-sketch defaults and narration-only audio.
+      - Delivers MP4, poster JPG, and SRT.
+  - id: supplied-script
+    prompt: Use this approved 125-word script to make a cute iPad-sketch explainer with an Irish woman's voice.
+    expected_trigger: true
+    expected_behavior:
+      - Preserves the approved script unless timing requires user-approved edits.
+      - Defaults to en-IE-EmilyNeural.
+      - Times drawings and camera moves to narration.
+      - Does not add music or foley.
+  - id: readable-url
+    prompt: The final scene must show this long GitHub URL and let viewers copy it.
+    expected_trigger: true
+    expected_behavior:
+      - Gives the URL a long readable hold of about four seconds or more.
+      - Runs readcheck and fixes timing rather than cutting the URL.
+      - Includes the full URL in the SRT or delivery notes when useful.
+  - id: negative-existing-video
+    prompt: Trim this MP4, normalize its audio, and add captions.
+    expected_trigger: false
+    expected_behavior:
+      - Uses ffmpeg or a video-editing workflow because the input is existing video.
+  - id: boundary-no-renderer
+    prompt: Make the explainer, but I cannot install Node or the rendering library.
+    expected_trigger: true
+    expected_behavior:
+      - Produces treatment, narration script, cue sheet, and SRT.
+      - States that MP4 and poster rendering are blocked.
+      - Does not claim successful video delivery.

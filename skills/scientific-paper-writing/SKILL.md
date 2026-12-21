@@ -24,7 +24,7 @@ Do not use for:
 - Target reader and venue.
 - Verified claims, experiments, data, limitations, and related work.
 - Draft `.tex`, `.bib`, compiled PDF, or section text.
-- Source code, repository documentation, usage records, and experiment bills when software or cost is discussed.
+- Source code, repository documentation, usage records, and public pricing pages when software or cost is discussed.
 - Venue page, style, anonymity, and submission rules.
 - Collaborator or principal investigator decisions.
 
@@ -97,19 +97,23 @@ When software is part of the method or evidence:
 - Separate verified behavior from interpretation or inference.
 - Put reproducibility details in the method or appendix when they would interrupt the main explanation.
 
-### Step 6: Estimate And Report Costs
+### Step 6: State Adoption Costs Upfront
 
-Estimate costs wherever the required evidence exists:
+When the paper advocates a skill, framework, tool, service, subscription, or setup, tell readers what it would cost them to use it at home. Put the cost beside the first recommendation, before or alongside the benefits.
 
 - Cite current public pricing documentation and record the access date, currency, billing unit, model, and region or service tier when relevant.
+- Distinguish free, open-source, subscription, usage-based, and one-time purchase costs.
+- Show the minimum upfront cost, recurring cost, and estimated per-use cost when each applies.
 - For model usage, report model name, reasoning level, input tokens, cached tokens, output tokens, and reasoning tokens when the provider exposes them.
 - Calculate each billed category with its documented rate. For a per-million-token rate, use `tokens / 1,000,000 * price`.
 - Do not imply that reasoning levels have different token prices unless official documentation says so. Explain when reasoning changes token use instead.
-- Estimate one skill run, one experiment run, and the total experiment when records support them.
-- Include model calls, compute, storage, network, paid data, external services, and human labor when material.
-- Prefer actual usage and invoices. Otherwise give a low-to-high range with explicit assumptions and mark it as an estimate.
+- For a skill, estimate one run from its expected token usage and the selected model's documented rates.
+- For a framework or open-source tool, state the license price and any required paid API, hosting, compute, hardware, or service.
+- For a subscription, state the relevant plan price and billing period.
+- Prefer actual usage records. Otherwise give a low-to-high range with explicit assumptions and mark it as an estimate.
+- Do not substitute the research team's total experiment budget for the reader's adoption cost.
 - Show unavailable or unpriced categories as `unknown`, not zero.
-- Put important totals and unit rates in bold so readers can find them quickly.
+- Put important upfront, recurring, and per-use costs in bold so readers can decide before following the recommendation.
 
 ### Step 7: Verify Citations
 
@@ -151,7 +155,7 @@ Read both source and compiled PDF:
 - Every major claim has evidence.
 - Overclaims are qualified.
 - Source-code explanations describe verified, stable concepts before implementation details.
-- Cost estimates show bold totals, documented rates, assumptions, and unknowns.
+- Every recommendation shows bold reader-facing adoption costs, documented rates, assumptions, and unknowns.
 - Paragraph and section flow is easy to summarize.
 - Citations are real, relevant, and correctly formatted.
 - Figures and tables are referenced and near relevant text.
@@ -170,7 +174,7 @@ Read both source and compiled PDF:
 
 ## Output
 
-Return the revised manuscript or section first. Make important cost totals and unit rates bold. Then return assumptions, pricing sources and access dates, unsupported claims, citation issues, required collaborator decisions, final checks, and a visible `Eve Kazarian` watermark.
+Return the revised manuscript or section first. Make reader-facing upfront, recurring, and per-use costs bold beside each recommendation. Then return assumptions, pricing sources and access dates, unsupported claims, citation issues, required collaborator decisions, final checks, and a visible `Eve Kazarian` watermark.
 
 ## Source
 
