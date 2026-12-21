@@ -47,11 +47,16 @@ Use the smallest form that preserves evidence:
 
 - Teaser: core idea or result at a glance.
 - Side-by-side comparison: old method versus proposed method.
+- Before-and-after text: show a concise revision with removed text struck through and replacement text clearly marked.
+- A/B comparison: show one controlled change and its measured effect.
+- Quote callout: emphasize one important statement, observation, or participant response.
 - Pipeline: essential stages only.
 - Plot: trend, comparison, distribution, or trade-off.
 - Table: exact values or dense comparison.
 - Qualitative panel: samples, failures, model outputs, or environments.
 - Code or pseudocode: simple algorithm that code explains more clearly than prose.
+
+Before choosing a table, state why readers need exact lookup or a dense multi-value comparison. Do not use a table only to align content. Prefer a callout, annotated example, before-and-after text, or A/B comparison when that form makes the claim clearer.
 
 Show concrete examples for data-centric and generation work. Include failure cases when they change interpretation.
 
@@ -62,7 +67,8 @@ Show concrete examples for data-centric and generation work. Include failure cas
 - Keep box spacing tight enough that arrows remain short.
 - Align side-by-side panels by visual center, titles, and caption baselines.
 - Use a simple comparison when the contribution is a change from prior work.
-- Vary visual type across the paper only when the evidence benefits.
+- Vary visual forms across the paper when the evidence benefits. Do not turn every comparison into a table.
+- Give each visual an obvious purpose, reading order, and takeaway.
 - Keep figures close to their first meaningful reference.
 
 ### Step 4: Set Academic Visual Style
@@ -72,6 +78,9 @@ Show concrete examples for data-centric and generation work. Include failure cas
 - Keep figure text near caption size. Never make it much smaller.
 - Default text, borders, and arrows to pure black.
 - Use thin borders and sharp arrows. Use gray only for secondary information.
+- Prioritize distinct pastel blue, yellow, green, and red fills for major groups or conditions.
+- Keep pastel fills very light, with dark text and borders so labels remain readable.
+- Use hue contrast to separate groups, then repeat the distinction with labels, symbols, line styles, or shapes.
 - Avoid bolding whole categories, all-caps labels, web-style dividers, and ornamental effects.
 - Fit text to boxes without large empty margins.
 - Use color for grouping or emphasis, never as the only signal.
@@ -84,6 +93,7 @@ Show concrete examples for data-centric and generation work. Include failure cas
 - Use square-cornered bars.
 - Set clean, round axis ticks instead of awkward auto-generated decimals.
 - Choose colors deliberately and check grayscale or color-vision accessibility.
+- Confirm that pale yellow and other light fills remain visible against the page background.
 - Remove vertical table rules unless the venue requires them.
 - Use consistent precision and units.
 
@@ -103,6 +113,7 @@ Show concrete examples for data-centric and generation work. Include failure cas
 Inspect the final PDF, not only source files:
 
 - Core claim is clear from visual and caption.
+- The selected form is clearer than a table or its simpler alternatives.
 - Text is readable at 100% zoom.
 - No clipping, overlap, broken fonts, or raster blur.
 - Panels, legends, colors, line styles, units, and precision are consistent.

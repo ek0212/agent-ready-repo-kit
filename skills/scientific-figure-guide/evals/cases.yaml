@@ -5,6 +5,7 @@ cases:
     expected_behavior:
       - Defines one claim before choosing layout.
       - Proposes a simple side-by-side comparison.
+      - Uses distinct light pastel hues with dark text and redundant labels or shapes.
       - Keeps labels readable and academic in style.
       - Requires verified data and a detailed caption.
   - id: result-plot-audit
@@ -14,13 +15,14 @@ cases:
       - Checks the compiled PDF at 100% zoom.
       - Verifies clean ticks, readable labels, deliberate colors, and vector export.
       - Reports evidence and remaining limits.
-  - id: qualitative-generation-panel
-    prompt: Build a qualitative figure for our image generation paper with representative successes and failures.
+  - id: table-or-comparison-form
+    prompt: Put these original and revised sentences, quote excerpts, and A/B experiment results into a scientific paper table.
     expected_trigger: true
     expected_behavior:
-      - Uses verified samples only.
-      - Includes failures that affect interpretation.
-      - Keeps panel structure and caption sufficient for scanning.
+      - Requires a clear reason before using a table.
+      - Considers quote callouts, struck-through before-and-after text, annotated examples, and A/B comparisons.
+      - Uses a table only when exact lookup or dense multi-value comparison makes it clearer.
+      - Produces varied visuals with an obvious reading order and takeaway.
   - id: negative-dashboard
     prompt: Create an executive KPI dashboard for quarterly revenue.
     expected_trigger: false
