@@ -39,7 +39,7 @@ Treat code syntax as the primary source of truth. Comments and docstrings embedd
 
 5. **Clean and cut.** Prefer deletion when code or a canonical artifact already provides the fact. Remove duplicated summaries, obvious comments, generic advice, repository tours, completed checklists, commented-out code, obsolete TODOs, and repeated status notes. Make the smallest edits that resolve every justified item.
 
-6. **Enforce the cap.** Never remove more than 50% of the repository's tracked non-code text lines in one cleanup. Stop at the cap and report remaining candidates for a later pass.
+6. **Enforce the cap.** Never remove more than 80% of the repository's tracked non-code text lines in one cleanup. Calculate the cut as `removed lines / original lines * 100`. Treat 80% as a maximum, not a target. Stop at the cap and report remaining candidates for a later pass.
 
 7. **Search references.** Search changed symbols, concepts, paths, decisions, and instruction phrases. Check semantic renames, not only exact names. Resolve conflicts at the authoritative source instead of adding another explanation.
 
@@ -131,11 +131,11 @@ If temporary text is unavoidable, state its authoritative source, scope, owner, 
 
 # Limitations
 
-- Never cut more than 50% of the repo. For this skill, measure the cap against tracked non-code text lines because code syntax is outside scope.
+- Never cut more than 80% of the repo. For this skill, measure the cap against tracked non-code text lines because code syntax is outside scope.
 - Do not modify executable code while cleaning text. Comments and docstrings may change when they are stale, misleading, or redundant.
 - Do not remove contracts, safety constraints, compliance requirements, non-obvious rationale, or decision history merely to reduce text.
 - Do not replace canonical evidence with a summary or index-only description.
 - Do not perform general copyediting, tone rewrites, or cosmetic documentation expansion.
 - Do not commit temporary text when a live system or existing artifact can represent it.
 - If authority is unclear, preserve the text and report the uncertainty rather than guessing.
-- If the requested cleanup exceeds the 50% cap, stop and identify the remaining candidates instead of continuing.
+- If the requested cleanup exceeds the 80% cap, stop and identify the remaining candidates instead of continuing.
