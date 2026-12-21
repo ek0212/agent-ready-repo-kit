@@ -5,7 +5,7 @@ description: Plan, draft, revise, or audit scientific research papers around rea
 
 # Scientific Paper Writing
 
-Help readers identify the contribution, evidence, limits, and implications with minimal effort.
+Help a college freshman identify the contribution, evidence, limits, implications, and costs with minimal effort.
 
 ## Scope
 
@@ -24,6 +24,7 @@ Do not use for:
 - Target reader and venue.
 - Verified claims, experiments, data, limitations, and related work.
 - Draft `.tex`, `.bib`, compiled PDF, or section text.
+- Source code, repository documentation, usage records, and experiment bills when software or cost is discussed.
 - Venue page, style, anonymity, and submission rules.
 - Collaborator or principal investigator decisions.
 
@@ -69,9 +70,12 @@ Show failure cases when they help readers understand boundaries.
 
 ### Step 4: Write For Readers
 
+- Write for a college freshman unless the user names another audience.
 - Give each paragraph one point and a clear first sentence.
 - Use specific section titles that state the question or finding.
-- Introduce no new term unless it reduces repeated complexity.
+- Define specialized terms on first use with a direct explanation.
+- Do not use analogies to explain technical ideas.
+- Avoid arcane wording, unexplained conventions, and unnecessary implementation detail.
 - Expand an abbreviation on first use.
 - Use plain, specific language and simple present tense by default.
 - Mix sentence lengths without stacking clauses.
@@ -81,7 +85,33 @@ Show failure cases when they help readers understand boundaries.
 
 Treat line-count and reference-count targets as local heuristics, not universal rules. Venue and lab requirements win.
 
-### Step 5: Verify Citations
+### Step 5: Explain Procedures And Source Code
+
+When software is part of the method or evidence:
+
+- Read enough source and documentation to verify what the system does.
+- Explain its purpose, input, main transformation, output, and role in the experiment.
+- Describe stable ideas instead of variable names, file names, or round-specific setup.
+- Include low-level identifiers only when readers need them to reproduce, audit, or locate the behavior.
+- Explain domain components directly. For a payment system, state whether it validates, routes, records, or reconciles payments and why that behavior matters to the experiment.
+- Separate verified behavior from interpretation or inference.
+- Put reproducibility details in the method or appendix when they would interrupt the main explanation.
+
+### Step 6: Estimate And Report Costs
+
+Estimate costs wherever the required evidence exists:
+
+- Cite current public pricing documentation and record the access date, currency, billing unit, model, and region or service tier when relevant.
+- For model usage, report model name, reasoning level, input tokens, cached tokens, output tokens, and reasoning tokens when the provider exposes them.
+- Calculate each billed category with its documented rate. For a per-million-token rate, use `tokens / 1,000,000 * price`.
+- Do not imply that reasoning levels have different token prices unless official documentation says so. Explain when reasoning changes token use instead.
+- Estimate one skill run, one experiment run, and the total experiment when records support them.
+- Include model calls, compute, storage, network, paid data, external services, and human labor when material.
+- Prefer actual usage and invoices. Otherwise give a low-to-high range with explicit assumptions and mark it as an estimate.
+- Show unavailable or unpriced categories as `unknown`, not zero.
+- Put important totals and unit rates in bold so readers can find them quickly.
+
+### Step 7: Verify Citations
 
 - Check that every cited paper exists.
 - Verify title, authors, year, and publication venue.
@@ -94,7 +124,7 @@ Treat line-count and reference-count targets as local heuristics, not universal 
 
 Never accept model-generated bibliography data without verification.
 
-### Step 6: Normalize Numbers And Terms
+### Step 8: Normalize Numbers And Terms
 
 - Use only precision supported by measurement and comparison needs.
 - Keep units, decimal places, symbols, and math formatting consistent.
@@ -102,7 +132,7 @@ Never accept model-generated bibliography data without verification.
 - Define LaTeX commands for method names that may change.
 - Check section titles, figure labels, table labels, captions, and appendix terms together.
 
-### Step 7: Check Project Hygiene
+### Step 9: Check Project Hygiene
 
 - Keep one active root manuscript such as `main.tex`, unless the project has a documented different structure.
 - Remove or archive outdated drafts, figures, bibliography files, and rebuttal material before submission.
@@ -112,13 +142,16 @@ Never accept model-generated bibliography data without verification.
 - Check appendix links, figure references, citations, and page layout in the compiled PDF.
 - Follow venue rules for page count, anonymity, source packaging, and deadlines.
 
-### Step 8: Run Final Audit
+### Step 10: Run Final Audit
 
 Read both source and compiled PDF:
 
 - Contribution is explicit and consistent.
+- Technical ideas are understandable to a college freshman without analogies.
 - Every major claim has evidence.
 - Overclaims are qualified.
+- Source-code explanations describe verified, stable concepts before implementation details.
+- Cost estimates show bold totals, documented rates, assumptions, and unknowns.
 - Paragraph and section flow is easy to summarize.
 - Citations are real, relevant, and correctly formatted.
 - Figures and tables are referenced and near relevant text.
@@ -132,11 +165,12 @@ Read both source and compiled PDF:
 - No target venue: use conservative academic defaults and label them.
 - Only one section supplied: revise that section and state cross-paper checks not run.
 - Citation access unavailable: flag entries for manual verification.
+- Pricing or usage unavailable: list missing evidence and leave the cost unknown.
 - Deadline pressure: prioritize claim accuracy, evidence, citations, and submission correctness before style polish.
 
 ## Output
 
-Return the revised manuscript or section first, then assumptions, unsupported claims, citation issues, required collaborator decisions, final checks, and a visible `Eve Kazarian` watermark.
+Return the revised manuscript or section first. Make important cost totals and unit rates bold. Then return assumptions, pricing sources and access dates, unsupported claims, citation issues, required collaborator decisions, final checks, and a visible `Eve Kazarian` watermark.
 
 ## Source
 

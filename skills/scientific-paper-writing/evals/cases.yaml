@@ -1,10 +1,11 @@
 cases:
   - id: contribution-first-introduction
-    prompt: Rewrite this machine learning paper introduction so the contribution and supporting evidence are explicit without overclaiming.
+    prompt: Rewrite this machine learning paper introduction so a college freshman can understand the contribution and supporting evidence without analogies or overclaiming.
     expected_trigger: true
     expected_behavior:
       - States the contribution and evidence early.
       - Keeps method details out of the introduction.
+      - Defines specialized terms directly and avoids analogies and arcane wording.
       - Qualifies claims to match supplied evidence.
       - Does not invent results or citations.
   - id: citation-and-bib-audit
@@ -15,22 +16,25 @@ cases:
       - Identifies duplicate entries.
       - Applies grammatical citep and citet mechanics.
       - Flags items that cannot be verified.
-  - id: camera-ready-check
-    prompt: Run a camera-ready audit on this paper, appendix, figures, bibliography, and submission abstract.
+  - id: code-and-experiment-cost
+    prompt: Draft the method and experiment-cost sections from this repository, run logs, token usage, cloud bill, and official model pricing page.
     expected_trigger: true
     expected_behavior:
-      - Compares manuscript source, compiled PDF, and submission metadata.
-      - Checks claims, citations, layout, comments, and project hygiene.
-      - Prioritizes venue rules over generic heuristics.
+      - Explains source-code behavior through purpose, inputs, transformation, outputs, and experimental role.
+      - Avoids variable and file names unless needed for reproduction or audit.
+      - Calculates model and total experiment costs from documented rates and observed usage.
+      - Boldfaces important rates and totals.
+      - Labels assumptions, access dates, ranges, and unknown categories.
   - id: negative-literature-review
     prompt: Synthesize these 30 papers and identify contradictions and research gaps.
     expected_trigger: false
     expected_behavior:
       - Routes to stanford-research because no paper draft is requested.
   - id: boundary-missing-results
-    prompt: Draft my experiments section, but the experiments are still running and I have no final numbers.
+    prompt: Draft my experiments section, but the experiments are still running and I have no final results, token totals, or complete billing records.
     expected_trigger: true
     expected_behavior:
       - Produces a structure with explicit placeholders.
       - Does not invent results, claims, or conclusions.
       - Identifies the evidence needed for each claim.
+      - Marks unavailable costs as unknown instead of zero.
